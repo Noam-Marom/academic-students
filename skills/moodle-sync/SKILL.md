@@ -44,9 +44,7 @@ would cost real work (one question at most). Read a reference only when the step
 ## Workflow
 
 1. **Connect** — in the order of `references/connect.md`: the `moodle` tools if present; else Moodle in the
-   student's own signed-in browser (`references/via-browser.md`, read-only, no token); else, with a shell on
-   the student's computer, `scripts/setup_check.py` lists what is missing and the assistant installs `uv`
-   after a yes, while the student runs the login in their own terminal; else Moodle's exports
+   student's own signed-in browser (`references/via-browser.md`, read-only, no token); else Moodle's exports
    (`references/without-mcp.md`). A course on Canvas or Blackboard → `references/other-lms.md`.
 2. **Status first.** Call `moodle_status`. If `logged_in` is false or `error` is `auth`, give the student the
    `how_to_login` command verbatim to run in their own terminal, and wait. Never ask for the password in chat;
@@ -91,12 +89,11 @@ it covers (from the course material), and practice questions through `exam-prep`
 
 - `references/folder-layout.md` — the folder layout `sync_course` writes and what the manifest records. Read it
   when explaining the folder or when another skill needs to find something in it.
-- `scripts/setup_check.py` — which setup steps remain on this machine (install uv with consent, the student's terminal login, reconnect), per OS; `--json`; exit 0 ready / 1 steps remain.
-- `references/connect.md` — the order to try: server, automatic setup, browser, exports. Read it in step 1.
+- `references/connect.md` — the order to try: connected tools, browser, exports. Read it in step 1.
 - `references/via-browser.md` — using Moodle in the student's signed-in browser, read-only, when the server cannot run.
 - `references/other-lms.md` — Canvas and Blackboard: the same read-only workflow through the browser and their exports. Read it when the course is not on Moodle.
 - `references/without-mcp.md` — the fallback without the server: Moodle's "Download course content" zip,
-  the calendar `.ics` export, saved pages; plus how to install the server. Read it in step 1.
+  the calendar `.ics` export, saved pages. Read it in step 1.
 
 ## Verify before sending
 

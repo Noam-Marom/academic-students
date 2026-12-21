@@ -67,42 +67,14 @@ Both answers land on the same grade; the difference is what the student can do w
 
 ## Install
 
-**Claude** — the full plugin (skills + Moodle server):
+**Claude:**
 
 - **Claude Code:** `/plugin marketplace add Noam-Marom/academic-students`, then
   `/plugin install academic-students@noam-academic`.
-- **claude.ai / desktop app:** Customize → Plugins → Add → *Add marketplace* → *Add from a repository* →
+- **claude.ai / desktop app:** Plugins → Add → *Add marketplace* → *Add from a repository* →
   `Noam-Marom/academic-students`.
 
-**Codex, Cursor, GitHub Copilot, OpenCode and other agents** — the skills, through the open
-[`skills`](https://github.com/vercel-labs/skills) installer (Node.js 22+); it detects which agents you have:
-
-```
-npx skills add Noam-Marom/academic-students        # this project
-npx skills add Noam-Marom/academic-students -g     # every project
-```
-
-**Gemini CLI** — skills + Moodle server as an extension:
-
-```
-gemini extensions install https://github.com/Noam-Marom/academic-students
-```
-
-**ChatGPT and the Gemini app** have no skill installer yet: a custom GPT or a Gem with the `SKILL.md` you need
-as instructions gives you the guidance, without the scripts.
-
-**On the web or your phone?** See [Use it on the web and your phone](#use-it-on-the-web-and-your-phone).
-
-**Or ask your assistant:** paste this repo's link and say "install these skills". Every option, step by step:
-[INSTALL.md](https://github.com/Noam-Marom/academic-students/blob/main/INSTALL.md).
-
-**Moodle server (optional; needs a coding agent or desktop app):** `/moodle-sync` can set it up for you, or
-read Moodle in your own browser instead. By hand: install [`uv`](https://docs.astral.sh/uv/) once, then log in
-in a terminal — the password is typed there, never in the chat:
-
-```
-uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https://moodle.your-university.ac.il
-```
+**Other agents (Codex, Cursor, Copilot, Gemini CLI) and the Moodle server:** see the [GitHub README](https://github.com/Noam-Marom/academic-students#install).
 
 ## Use it on the web and your phone
 
@@ -148,8 +120,6 @@ These are design rules enforced by instructions and tests, not guarantees: the u
 - **The Moodle server** (Claude Code and the desktop app only) talks only to your own Moodle site, at the
   address you log in to, with read-only web-service calls. Its token is kept in your OS keychain; files it
   downloads go to your course folder.
-- **Installing the Moodle server:** `uv` installs its Python dependencies from PyPI, pinned by the committed
-  `uv.lock`.
 - **Optional recording transcription** (lecture-notes) runs locally with `faster-whisper` if you install it;
   that library downloads its speech model from Hugging Face the first time. The audio never leaves your machine;
   the transcript is read by your AI assistant like any other text.
