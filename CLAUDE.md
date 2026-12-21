@@ -28,6 +28,7 @@ anything; then read the spec and the plan for the area you touch.
 | 3 Core | assignment-coach, academic-writing | done |
 | 4 Support | exam-prep, lecture-notes, study-planner | done |
 | 5 Moodle | moodle-mcp server, moodle-sync skill | done |
+| 2026-12-21 web-phone-commands-i18n | remote Moodle server, short commands, 7 README translations, CITATION.cff | done |
 
 Update this table in the same commit that finishes a plan.
 
@@ -58,6 +59,8 @@ Update this table in the same commit that finishes a plan.
 .claude-plugin/          plugin.json (manifest), marketplace.json (this repo is its own marketplace), icon.png
 .mcp.json                registers servers/moodle-mcp (Claude Code / desktop only)
 skills/<name>/           SKILL.md + references/ + scripts/ + tests/   (one folder = one skill)
+commands/<name>.md       short slash commands (frontmatter: description only), each routing to a skill
+render.yaml              free one-click deploy of the remote Moodle server (servers/moodle-mcp/Dockerfile)
 evals/<name>/<case>/     behaviour evals per skill (outside skills/: `claude plugin eval` refuses an eval dir there)
 servers/moodle-mcp/      Python package moodle_mcp (FastMCP), its tests, docs/moodle-ws-facts.md
 shared/                  SOURCE OF TRUTH: disciplines/*.md, COURSE.template.md, sync.json

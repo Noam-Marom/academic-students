@@ -40,3 +40,17 @@ def test_discussions_are_linked_for_questions_and_improvement_ideas():
     assert "github.com/Noam-Marom/academic-students/discussions" in readme
     cfg = (ROOT / ".github/ISSUE_TEMPLATE/config.yml").read_text(encoding="utf-8")
     assert "/discussions" in cfg and "improve" in cfg.lower()
+
+
+def test_gemini_extension_claims_only_what_ships_and_runs_the_locked_server():
+    ext = json.loads((ROOT / "gemini-extension.json").read_text())
+    assert "Moodle/Canvas sync" not in ext["description"]
+    assert "--frozen" in ext["mcpServers"]["moodle"]["args"]
+
+
+def test_versions_agree_and_the_changelog_has_the_release():
+    version = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())["version"]
+    assert json.loads((ROOT / "gemini-extension.json").read_text())["version"] == version
+    assert f"version: {version}" in (ROOT / "CITATION.cff").read_text()
+    assert f"## [{version}]" in (ROOT / "CHANGELOG.md").read_text()
+    assert version == "0.4.0"
