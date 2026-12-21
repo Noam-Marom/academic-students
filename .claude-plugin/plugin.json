@@ -5,6 +5,7 @@
   "author": {
     "name": "Noam Marom & Eyal Silbershtein"
   },
+  "icon": "./.claude-plugin/icon.png",
   "license": "MIT",
   "homepage": "https://github.com/Noam-Marom/academic-students",
   "repository": "https://github.com/Noam-Marom/academic-students",

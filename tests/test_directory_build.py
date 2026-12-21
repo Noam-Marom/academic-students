@@ -203,3 +203,11 @@ def test_directory_text_has_no_command_or_settings_words(built):
 def test_directory_ships_no_legal_pages_the_manifest_links_on_github(built):
     for name in ["PRIVACY.md", "TERMS.md", "SECURITY.md", "CHANGELOG.md"]:
         assert not (built / name).exists(), name
+
+
+def test_manifest_names_the_icon_and_it_ships(built):
+    """The directory listing takes its picture from plugin.json's `icon`; without the field it shows a letter."""
+    import json
+    icon = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())["icon"]
+    assert icon == "./.claude-plugin/icon.png"
+    assert (ROOT / icon).is_file() and (built / icon).is_file()
