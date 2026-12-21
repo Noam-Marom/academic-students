@@ -30,7 +30,7 @@ def _files(out):
 
 def test_ships_every_skill_with_the_manifest_readme_and_license(built):
     assert (built / ".claude-plugin/plugin.json").is_file()
-    for name in ["README.md", "LICENSE", "CHANGELOG.md"]:
+    for name in ["README.md", "LICENSE.txt", "CHANGELOG.md"]:
         assert (built / name).is_file(), name
     assert sorted(p.parent.name for p in built.glob("skills/*/SKILL.md")) == SKILLS
 
@@ -105,7 +105,7 @@ def test_only_file_types_the_directory_accepts_from_unverified_publishers(built)
     YAML and images (the icon). No scripts, nothing that starts with #!."""
     for p in _files(built):
         rel = p.relative_to(built).as_posix()
-        if rel in {".claude-plugin/icon.png", "LICENSE"}:
+        if rel == ".claude-plugin/icon.png":
             continue
         assert p.suffix.lower() in ALLOWED, rel
         assert not p.read_bytes().startswith(b"#!"), rel
@@ -120,3 +120,10 @@ def test_each_skill_does_script_steps_itself_without_telling_the_student(built):
         assert "github" not in note.lower()
         fm = body.split("---", 2)[1]
         assert "Directory edition" not in fm, "frontmatter stays untouched"
+
+
+def test_license_ships_as_license_txt(built):
+    """The portal refused v0.3.4: a file without an extension (LICENSE) is outside the allowed list."""
+    assert not (built / "LICENSE").exists()
+    assert (built / "LICENSE.txt").read_bytes() == (ROOT / "LICENSE").read_bytes()
+    assert all("." in p.name for p in _files(built)), [p.name for p in _files(built) if "." not in p.name]

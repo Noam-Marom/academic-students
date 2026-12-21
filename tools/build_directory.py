@@ -32,7 +32,8 @@ KEEP_TOP = {"README.md", "LICENSE", "CHANGELOG.md", "TERMS.md", "PRIVACY.md", "S
 KEEP_MANIFEST = {".claude-plugin/plugin.json", ".claude-plugin/icon.png"}
 SKIP_PARTS = {"tests", "evals", "benchmark", "__pycache__", ".pytest_cache"}
 # Only these types are accepted from a publisher that is not a Verified organization (v0.3.1 was refused for
-# shipping .py scripts); the icon and LICENSE are kept by name.
+# shipping .py scripts) and v0.3.4 was refused for LICENSE, a file without an extension: it ships as LICENSE.txt.
+RENAME = {"LICENSE": "LICENSE.txt"}
 ALLOWED = {".md", ".txt", ".json", ".yaml", ".yml"}
 EDITION = """## Directory edition
 
@@ -91,7 +92,7 @@ def build(root: Path, out: Path) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     files = [r for r in _tracked(root) if _wanted(r)]
     for rel in files:
-        dst = out / rel
+        dst = out / RENAME.get(rel, rel)
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(root / rel, dst)
     for skill in out.glob("skills/*/SKILL.md"):
