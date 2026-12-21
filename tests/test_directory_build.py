@@ -161,8 +161,8 @@ def test_no_text_installs_or_starts_an_undeclared_server(built):
     connect = (built / "skills/moodle-sync/references/connect.md").read_text(encoding="utf-8")
     assert "moodle_status" in connect and "via-browser.md" in connect and "without-mcp.md" in connect
     readme = (built / "README.md").read_text(encoding="utf-8")
-    assert "/plugin marketplace add Noam-Marom/academic-students" in readme
-    assert "github.com/Noam-Marom/academic-students#install" in readme
+    assert "/plugin marketplace add" not in readme, "no install steps: the directory installs it"
+    assert "github.com/Noam-Marom/academic-students" in readme
 
 
 def test_directory_moodle_skill_names_no_setup(built):
@@ -174,3 +174,32 @@ def test_directory_moodle_references_name_no_setup(built):
     for ref in (built / "skills/moodle-sync/references").glob("*.md"):
         low = ref.read_text(encoding="utf-8").lower()
         assert "installs it" not in low and "install the server" not in low, ref.name
+
+
+# Words the directory's text check flags (v0.4.2 refusal): package managers, shell commands, script options,
+# settings/credentials/agent file names, hook names. The directory edition says the same things in plain words.
+LINT = {
+    "package manager": r"\b(npm|npx|pip3?|pipx|uvx?|brew|apt(-get)?|winget|choco|conda|yarn|pnpm|cargo)\b",
+    "shell command": r"\b(curl|wget|git clone|bash|sudo|chmod|powershell|pandoc|ffmpeg|tesseract|soffice|ls -la)\b|python3?\s+\S*\.py",
+    "variable": r"\$[A-Z_]{2,}|\$\{[^}]+\}",
+    "settings file": r"\.mcp\.json|settings(\.local)?\.json|CLAUDE\.md|AGENTS\.md|GEMINI\.md|credentials\.json|\.env\b|"
+                     r"package\.json|pyproject\.toml|\.claude/|\.cursor|copilot-instructions|\.vscode|\.devcontainer|~/\.ssh",
+    "hook or option": r"SessionStart|PreToolUse|PostToolUse|UserPromptSubmit|--[a-z][a-z-]+|&#\d+;|window\.top",
+    "code fence": r"```(bash|sh|shell|console|powershell|cmd)\b",
+}
+
+
+def test_directory_text_has_no_command_or_settings_words(built):
+    hits = []
+    for p in _files(built):
+        if p.suffix != ".md":
+            continue
+        text = p.read_text(encoding="utf-8")
+        for kind, rx in LINT.items():
+            hits += [f"{p.relative_to(built)}: {kind}: {m.group(0)}" for m in re.finditer(rx, text)]
+    assert hits == [], "\n".join(hits[:40]) + f"\n… {len(hits)} in all"
+
+
+def test_directory_ships_no_legal_pages_the_manifest_links_on_github(built):
+    for name in ["PRIVACY.md", "TERMS.md", "SECURITY.md", "CHANGELOG.md"]:
+        assert not (built / name).exists(), name

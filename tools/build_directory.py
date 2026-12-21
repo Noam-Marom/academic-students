@@ -28,7 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/Noam-Marom/academic-students"
 RAW = "https://raw.githubusercontent.com/Noam-Marom/academic-students/main"
-KEEP_TOP = {"README.md", "LICENSE", "TERMS.md", "PRIVACY.md", "SECURITY.md"}  # no CHANGELOG: its history names setup steps
+KEEP_TOP = {"README.md", "LICENSE"}  # legal pages are linked on GitHub from plugin.json; their text names setup files
 KEEP_MANIFEST = {".claude-plugin/plugin.json", ".claude-plugin/icon.png"}
 SKIP_PARTS = {"tests", "evals", "benchmark", "__pycache__", ".pytest_cache"}
 # Only these types are accepted from a publisher that is not a Verified organization (v0.3.1 was refused for
@@ -116,6 +116,53 @@ def _patch(rel: str, text: str) -> str:
     return text
 
 
+# The directory's text check flags words: package managers, shell commands, script options, names of settings,
+# credentials and agent files (v0.4.2 was refused). The directory edition says the same in plain words; the
+# GitHub edition keeps the exact names. tests/test_directory_build.py holds the matching lint.
+README_SECTIONS = {"Why", "See the difference", "The skills", "What it is designed not to do", "Support the project",
+                   "Authors", "License"}
+SHELL_FENCE = re.compile(r"```(?:bash|sh|shell|console|powershell|cmd)\n.*?```\n?", re.S)
+NAMES = [  # (pattern, plain words); longest first
+    (r"`?\.github/copilot-instructions\.md`?", "assistant instruction files"),
+    (r"`?\.vscode/tasks\.json`?", "editor task files"),
+    (r"`?(?:CLAUDE|AGENTS|GEMINI)\.md`?", "agent instruction files"),
+    (r"`?\.cursorrules`?|`?\.cursor/?`?", "editor rule files"),
+    (r"`?\.claude/`?", "agent settings folders"),
+    (r"`?\.mcp\.json`?", "agent server settings"),
+    (r"`?\.vscode/?`?", "editor settings"),
+    (r"`?\.devcontainer/?`?", "container settings"),
+    (r"`?package\.json`?", "package manifests"),
+    (r"`?~/\.ssh`?", "SSH keys"),
+    (r"`?\.env`?(?![\w.])", "environment files"),
+    (r"`?pip3? install[^`\n]*`?", "an optional library"),
+    (r"`tesseract`|\btesseract\b", "an OCR engine"),
+    (r"\bpandoc\b", "a document converter"),
+    (r"\bpip3?\b", "a package installer"),
+    (r"\bnpm\b", "package"),
+    (r"\bbash\b", "shell"),
+    (r"ls -la", "fork()"),
+]
+
+
+def _plain(text: str) -> str:
+    text = SHELL_FENCE.sub("", text)
+    text = re.sub(r"`python3? [^`]*?scripts/(\w+)\.py[^`]*`", r"the `\1` check", text)
+    text = re.sub(r"python3? \S*scripts/(\w+)\.py(?:\s+(?:--?[\w-]+|<[^>]+>|\S+\.\w+))*", r"the `\1` check", text)
+    text = re.sub(r"`[^`\s]*scripts/(\w+)\.py\b[^`]*`|`(?:[\w<>.-]*/)?(\w+)\.py\s[^`]*`",
+                  lambda m: f"the `{m.group(1) or m.group(2)}` check", text)
+    text = re.sub(r"`--([a-z][a-z-]*)(?:[ =][^`]*)?`", r"the \1 option", text)
+    text = re.sub(r"(?<![\w-])--([a-z][a-z-]+)", r"the \1 option", text)
+    for rx, words in NAMES:
+        text = re.sub(rx, words, text)
+    return re.sub(r"\b([a-z][a-z ]* (?:files|folders|settings))(?:\s*/\s*\1\b)+", r"\1", text)
+
+
+def _readme_sections(text: str) -> str:
+    head, *parts = re.split(r"(?m)^## ", text)
+    keep = [p for p in parts if p.split("\n", 1)[0].strip() in README_SECTIONS]
+    return head + "".join("## " + p for p in keep)
+
+
 IMAGE = {".png", ".gif", ".jpg", ".jpeg", ".svg", ".webp"}
 NOTE = (f"> **Plugin directory build.** This copy is built for Anthropic's plugin directory and leaves out the "
         f"Python scripts and the local Moodle MCP server. For the full version, install from GitHub: [{REPO.removeprefix('https://')}]({REPO}).\n\n")
@@ -170,7 +217,9 @@ def build(root: Path, out: Path) -> dict:
         shutil.copy2(root / rel, dst)
         if rel.endswith(".md"):
             src = dst.read_text(encoding="utf-8")
-            patched = _patch(rel, src)
+            patched = _plain(_patch(rel, src))
+            if rel == "README.md":
+                patched = _readme_sections(patched)
             if patched != src:
                 dst.write_text(patched, encoding="utf-8")
     for skill in out.glob("skills/*/SKILL.md"):

@@ -50,7 +50,8 @@ Update this table in the same commit that finishes a plan.
    parentheses when it is one skill (`feat(coach): …`). Small commits, one task each.
 4. **Releases are automatic.** Raising `version` in `.claude-plugin/plugin.json` on main (with a CHANGELOG entry) makes
    `.github/workflows/release.yml` publish the GitHub Release vX.Y.Z with its zips and rebuild the `directory` branch.
-   Never edit `directory` by hand.
+   Never edit `directory` by hand. That edition is rewritten for the directory's checks (no scripts, no server
+   setup, ≤ 500 KiB of text, no command or settings-file words); `tests/test_directory_build.py` lints it.
 5. **Before pushing:** `python3 tools/sync_shared.py --check && python3 -m pytest -q && claude plugin validate .`.
 
 ## Repo map

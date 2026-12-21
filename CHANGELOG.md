@@ -4,6 +4,15 @@ All notable changes to this plugin are recorded here. Format: [Keep a Changelog]
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-21
+
+### Fixed
+- Plugin-directory build passes the directory's text check (v0.4.2 was refused: "Commands in the plugin's
+  text"): it says commands, script options and the names of settings and agent files in plain words, keeps only
+  the README's descriptive sections, and links the privacy notice, terms and security policy on GitHub (from
+  plugin.json) instead of shipping them. A lint in `tests/test_directory_build.py` mirrors the check. The GitHub
+  install is unchanged.
+
 ## [0.4.2] - 2026-12-21
 
 ### Fixed

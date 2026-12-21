@@ -1,6 +1,6 @@
 {
   "name": "academic-students",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "A complete study toolkit: assignment coaching, honest professor-style grade estimates, academic writing, exam prep, lecture notes, study planning and read-only Moodle sync (Canvas and Blackboard through the browser).",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
