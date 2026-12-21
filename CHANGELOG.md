@@ -12,8 +12,6 @@ All notable changes to this plugin are recorded here. Format: [Keep a Changelog]
   custom connector. Credentials come from the host's secret settings, every request needs a bearer key of at
   least 32 characters, and tools that would write files to the host are left out. `moodle-mcp export-env` writes
   the token into a new private file for that host and never prints it. Guide: `servers/moodle-mcp/docs/remote.md`.
-- **Short slash commands:** `/solve`, `/hint`, `/check`, `/grade`, `/write`, `/cite`, `/exam`, `/notes`, `/plan`,
-  `/moodle`, `/scan`, `/rtl`.
 - **README in seven more languages:** 简体中文, Español, Português, Français, 日本語, 한국어, العربية (Arabic checked
   right-to-left).
 - **For researchers and lecturers** section in the README, and `CITATION.cff`.

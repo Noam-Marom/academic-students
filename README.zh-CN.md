@@ -77,7 +77,7 @@ gemini extensions install https://github.com/Noam-Marom/academic-students
 
 **ChatGPT 和 Gemini 应用** 还没有技能安装器：把需要的 `SKILL.md` 作为自定义 GPT 或 Gem 的指令，就能获得指导（不含脚本）。所有方式：[INSTALL.md](INSTALL.md)。
 
-**电脑上的 Moodle 服务器（可选）：** `/moodle` 可以替你安装。手动安装：先装一次 [`uv`](https://docs.astral.sh/uv/)，然后在终端登录；密码只在终端里输入，绝不出现在聊天中：
+**电脑上的 Moodle 服务器（可选）：** `/moodle-sync` 可以替你安装。手动安装：先装一次 [`uv`](https://docs.astral.sh/uv/)，然后在终端登录；密码只在终端里输入，绝不出现在聊天中：
 
 ```
 uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https://moodle.your-university.ac.il
@@ -91,7 +91,7 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
   [Render](https://render.com/deploy?repo=https://github.com/Noam-Marom/academic-students) 模板），并把它添加为自定义连接器。大约
   15 分钟，只需一次；全程不涉及你的密码：[分步指南](servers/moodle-mcp/docs/remote.md)。
 - **在电脑上使用 Moodle、Canvas 或 Blackboard，无需安装：** 自己在 Chrome 中登录课程网站，连接
-  [Claude in Chrome](https://claude.com/chrome)，然后输入 `/moodle` 或"我的课程有什么新内容？"。Claude
+  [Claude in Chrome](https://claude.com/chrome)，然后输入 `/moodle-sync` 或"我的课程有什么新内容？"。Claude
   只读取你标签页中的页面：不做测验、不提交、不发帖。
 
 ## 技能
@@ -107,17 +107,6 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
 | `moodle-sync` | 只读地下载并整理课程资料：通过 Moodle 服务器，或在你自己的浏览器中（Moodle、Canvas、Blackboard）。 | "Moodle 上有什么新东西？" |
 | `rtl-writing` | 夹杂英文术语的希伯来语、阿拉伯语、波斯语或乌尔都语，在聊天和文件中都能正确地从右到左显示。 | "我的阿拉伯语总结显示反了" |
 | `prompt-injection-scanner` | 在 PDF、Office 文件、notebook、代码仓库和图片中查找隐藏指令。逐字展示，从不执行。 | "检查这个文件里有没有隐藏指令" |
-
-### 短命令
-
-| 命令 | 作用 | 命令 | 作用 |
-|---|---|---|---|
-| `/solve` | 完整且经过验证的解答 | `/exam` | 往年试题 → 考点、练习、模拟考 |
-| `/hint` | 一个提示，只给下一步 | `/notes` | 一节课的笔记 |
-| `/check` | 你的解答哪里错了、为什么 | `/plan` | 所有截止日期 + 每周计划 |
-| `/grade` | 专家评分者会给的分数 | `/moodle` | 只读同步课程，看看有什么新内容 |
-| `/write` | 规划、反馈、修改或起草论文 | `/scan` | 文件中隐藏的 AI 陷阱 |
-| `/cite` | APA、IEEE、Chicago、MLA 等格式的参考文献 | `/rtl` | 正确从右到左显示的希伯来语或阿拉伯语 |
 
 每个技能都会读取课程文件夹中可选的 `COURSE.md`。没有的话，它会采用合理的默认值，用一行说明，最多问一个问题。
 
@@ -141,7 +130,7 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
 
 ## 状态
 
-v0.4：九个技能、短命令和 Moodle 服务器（本地和远程）均已完成并经过测试（850 多个自动化测试，CI 通过）。服务器尚未在真实的大学 Moodle 上试用。
+v0.4：九个技能和 Moodle 服务器（本地和远程）均已完成并经过测试（850 多个自动化测试，CI 通过）。服务器尚未在真实的大学 Moodle 上试用。
 
 ## 面向研究者和教师
 

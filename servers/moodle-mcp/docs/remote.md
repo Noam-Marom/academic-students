@@ -67,7 +67,7 @@ claude.ai → **Plugins** (or **Settings → Connectors**) → **Add custom conn
 Free plans can add one custom connector. The connector belongs to your account and its requests come from
 Anthropic's cloud, so it is not tied to one device; check Anthropic's
 [custom connector guide](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp)
-for which apps currently list custom connectors. Then say "what's due this week on Moodle?" or `/moodle`.
+for which apps currently list custom connectors. Then say "what's due this week on Moodle?" or `/moodle-sync`.
 
 ## Privacy and safety
 

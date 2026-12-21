@@ -81,7 +81,7 @@ gemini extensions install https://github.com/Noam-Marom/academic-students
 **ChatGPT と Gemini アプリ** にはまだスキルのインストーラーがありません：必要な `SKILL.md` をカスタム GPT や Gem
 の指示に入れれば、スクリプトなしでガイドが使えます。すべての方法：[INSTALL.md](INSTALL.md)。
 
-**パソコンの Moodle サーバー（任意）：** `/moodle` が代わりにセットアップできます。手動の場合は
+**パソコンの Moodle サーバー（任意）：** `/moodle-sync` が代わりにセットアップできます。手動の場合は
 [`uv`](https://docs.astral.sh/uv/) を一度インストールし、ターミナルでログインします。パスワードはそこで入力し、
 チャットには決して書きません：
 
@@ -98,7 +98,7 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
   （ワンクリックの [Render](https://render.com/deploy?repo=https://github.com/Noam-Marom/academic-students) テンプレート）、
   カスタムコネクタとして追加します。約 15 分、一度だけ。パスワードは一切関わりません：[手順ガイド](servers/moodle-mcp/docs/remote.md)。
 - **パソコンで Moodle、Canvas、Blackboard を、何もインストールせずに：** Chrome で自分でログインし、
-  [Claude in Chrome](https://claude.com/chrome) を接続して、`/moodle` や「授業の新着は？」と頼みます。Claude
+  [Claude in Chrome](https://claude.com/chrome) を接続して、`/moodle-sync` や「授業の新着は？」と頼みます。Claude
   はあなたのタブのページを読むだけです：小テストも提出も投稿もしません。
 
 ## スキル
@@ -114,17 +114,6 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
 | `moodle-sync` | 授業資料を読み取り専用でダウンロード・整理：Moodle サーバー経由、または自分のブラウザで（Moodle、Canvas、Blackboard）。 | 「Moodle の新着は？」 |
 | `rtl-writing` | 英語の専門用語が混ざったヘブライ語・アラビア語・ペルシア語・ウルドゥー語を、チャットでもファイルでも正しく右から左に表示。 | 「アラビア語の要約が逆向きになる」 |
 | `prompt-injection-scanner` | PDF、Office ファイル、ノートブック、リポジトリ、画像の中の隠された指示を見つけます。そのまま示し、決して従いません。 | 「このファイルに隠れた指示がないか調べて」 |
-
-### 短いコマンド
-
-| コマンド | 内容 | コマンド | 内容 |
-|---|---|---|---|
-| `/solve` | 検証済みの完全な解答 | `/exam` | 過去問 → 出題マップ、練習、模擬試験 |
-| `/hint` | ヒントひとつ、次の一歩だけ | `/notes` | 講義のまとめ |
-| `/check` | 解答のどこがなぜ間違いか | `/plan` | すべての締め切り + 週間計画 |
-| `/grade` | 専門の採点者がつける点数 | `/moodle` | 授業を読み取り専用で同期、新着を確認 |
-| `/write` | 構成・フィードバック・推敲・下書き | `/scan` | ファイルに隠された AI 向けの罠 |
-| `/cite` | APA、IEEE、Chicago、MLA などの参考文献 | `/rtl` | 右から左に正しく表示されるヘブライ語・アラビア語 |
 
 各スキルは授業フォルダの任意の `COURSE.md` を読みます。なければ妥当な既定値を使い、それを 1 行で伝え、質問は多くても 1 つです。
 
@@ -148,7 +137,7 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
 
 ## 状況
 
-v0.4：9 つのスキル、短いコマンド、Moodle サーバー（ローカルとリモート）は実装・テスト済みです（850 以上の自動テスト、
+v0.4：9 つのスキルと Moodle サーバー（ローカルとリモート）は実装・テスト済みです（850 以上の自動テスト、
 CI は成功）。サーバーはまだ実際の大学の Moodle では試していません。
 
 ## 研究者と教員の方へ

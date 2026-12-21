@@ -84,7 +84,7 @@ gemini extensions install https://github.com/Noam-Marom/academic-students
 **ChatGPT e o app do Gemini** ainda não têm instalador de skills: um GPT personalizado ou um Gem com o `SKILL.md`
 que você precisa como instruções dá a orientação, sem os scripts. Todas as opções: [INSTALL.md](INSTALL.md).
 
-**Servidor do Moodle no computador (opcional):** `/moodle` pode instalá-lo para você. Manualmente: instale o
+**Servidor do Moodle no computador (opcional):** `/moodle-sync` pode instalá-lo para você. Manualmente: instale o
 [`uv`](https://docs.astral.sh/uv/) uma vez e entre num terminal; a senha é digitada lá, nunca no chat:
 
 ```
@@ -101,7 +101,7 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
   em um clique) e adicione-o como conector personalizado. Cerca de 15 minutos, uma vez; sua senha nunca entra
   nisso: [guia passo a passo](servers/moodle-mcp/docs/remote.md).
 - **Moodle, Canvas ou Blackboard no computador, sem instalar nada:** entre você mesmo no Chrome, conecte o
-  [Claude in Chrome](https://claude.com/chrome) e diga `/moodle` ou "o que há de novo na minha disciplina?". O
+  [Claude in Chrome](https://claude.com/chrome) e diga `/moodle-sync` ou "o que há de novo na minha disciplina?". O
   Claude lê as páginas da sua aba, somente leitura: sem questionários, sem entregas, sem postagens.
 
 ## As skills
@@ -117,17 +117,6 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
 | `moodle-sync` | Baixa e organiza o material, somente leitura: pelo servidor do Moodle ou no seu próprio navegador (Moodle, Canvas, Blackboard). | "O que há de novo no Moodle?" |
 | `rtl-writing` | Hebraico, árabe, persa ou urdu com termos técnicos em inglês exibidos corretamente da direita para a esquerda, no chat e em arquivos. | "Meu resumo em árabe sai invertido" |
 | `prompt-injection-scanner` | Encontra instruções escondidas em PDFs, arquivos do Office, notebooks, repositórios e imagens. Mostra-as literalmente; nunca as obedece. | "Veja se este arquivo tem instruções escondidas" |
-
-### Comandos curtos
-
-| Comando | O que faz | Comando | O que faz |
-|---|---|---|---|
-| `/solve` | solução completa e verificada | `/exam` | provas antigas → temas, prática, simulado |
-| `/hint` | uma dica, só o próximo passo | `/notes` | resumo de uma aula |
-| `/check` | o que está errado na sua solução e por quê | `/plan` | todos os prazos + plano semanal |
-| `/grade` | a nota que um avaliador experiente daria | `/moodle` | sincronizar uma disciplina, somente leitura |
-| `/write` | planejar, comentar, revisar ou redigir | `/scan` | armadilhas de IA escondidas num arquivo |
-| `/cite` | referências em APA, IEEE, Chicago, MLA… | `/rtl` | hebraico ou árabe corretos da direita para a esquerda |
 
 Cada skill lê um `COURSE.md` opcional na pasta da disciplina. Não há? Ela assume padrões razoáveis, diz quais em
 uma linha e faz no máximo uma pergunta.
@@ -155,7 +144,7 @@ Detalhes: [privacidade](PRIVACY.md) · [termos](TERMS.md) · [segurança](SECURI
 
 ## Status
 
-v0.4: as nove skills, os comandos curtos e o servidor do Moodle (local e remoto) estão prontos e testados (mais de
+v0.4: as nove skills e o servidor do Moodle (local e remoto) estão prontos e testados (mais de
 850 testes automáticos, CI verde). O servidor ainda não foi testado com o Moodle real de uma universidade.
 
 ## Para pesquisadores e professores

@@ -82,7 +82,7 @@ gemini extensions install https://github.com/Noam-Marom/academic-students
 **ChatGPT와 Gemini 앱**에는 아직 스킬 설치 도구가 없습니다: 필요한 `SKILL.md`를 맞춤 GPT나 Gem의 지침으로 넣으면
 스크립트 없이 안내를 받을 수 있습니다. 모든 방법: [INSTALL.md](INSTALL.md).
 
-**컴퓨터의 Moodle 서버(선택):** `/moodle`이 대신 설치해 줄 수 있습니다. 직접 하려면
+**컴퓨터의 Moodle 서버(선택):** `/moodle-sync`이 대신 설치해 줄 수 있습니다. 직접 하려면
 [`uv`](https://docs.astral.sh/uv/)를 한 번 설치하고 터미널에서 로그인하세요. 비밀번호는 거기서만 입력하고 채팅에는
 절대 쓰지 않습니다:
 
@@ -99,7 +99,7 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
   [Render](https://render.com/deploy?repo=https://github.com/Noam-Marom/academic-students) 템플릿) 맞춤 커넥터로
   추가합니다. 약 15분, 한 번만 하면 되고 비밀번호는 전혀 쓰이지 않습니다: [단계별 안내](servers/moodle-mcp/docs/remote.md).
 - **컴퓨터에서 Moodle, Canvas, Blackboard를 설치 없이:** Chrome에서 직접 로그인하고
-  [Claude in Chrome](https://claude.com/chrome)을 연결한 뒤 `/moodle` 또는 "내 강의에 새로 올라온 거 있어?"라고
+  [Claude in Chrome](https://claude.com/chrome)을 연결한 뒤 `/moodle-sync` 또는 "내 강의에 새로 올라온 거 있어?"라고
   말하세요. Claude는 내 탭의 페이지를 읽기만 합니다: 퀴즈, 제출, 게시 없음.
 
 ## 스킬
@@ -115,17 +115,6 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
 | `moodle-sync` | 강의 자료를 읽기 전용으로 내려받아 정리: Moodle 서버나 내 브라우저에서(Moodle, Canvas, Blackboard). | "Moodle에 새로 올라온 거 있어?" |
 | `rtl-writing` | 영어 전문용어가 섞인 히브리어, 아랍어, 페르시아어, 우르두어를 채팅과 파일에서 오른쪽에서 왼쪽으로 올바르게 표시. | "아랍어 요약이 거꾸로 나와" |
 | `prompt-injection-scanner` | PDF, Office 파일, 노트북, 저장소, 이미지 속 숨은 지시를 찾습니다. 그대로 보여 주고 절대 따르지 않습니다. | "이 파일에 숨은 지시가 있는지 확인해 줘" |
-
-### 짧은 명령어
-
-| 명령어 | 하는 일 | 명령어 | 하는 일 |
-|---|---|---|---|
-| `/solve` | 검증된 완전한 풀이 | `/exam` | 기출 → 출제 지도, 연습, 모의고사 |
-| `/hint` | 힌트 하나, 다음 단계만 | `/notes` | 강의 정리 |
-| `/check` | 내 풀이의 틀린 곳과 이유 | `/plan` | 모든 마감일 + 주간 계획 |
-| `/grade` | 전문 채점자가 줄 점수 | `/moodle` | 강의 읽기 전용 동기화, 새 소식 |
-| `/write` | 구성, 피드백, 교정, 초안 | `/scan` | 파일에 숨은 AI 함정 |
-| `/cite` | APA, IEEE, Chicago, MLA 등 참고문헌 | `/rtl` | 오른쪽에서 왼쪽으로 바르게 표시되는 히브리어·아랍어 |
 
 각 스킬은 강의 폴더의 선택적 `COURSE.md`를 읽습니다. 없으면 합리적인 기본값을 쓰고 그것을 한 줄로 알려 주며, 질문은 많아야 하나입니다.
 
@@ -149,7 +138,7 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
 
 ## 현황
 
-v0.4: 아홉 가지 스킬, 짧은 명령어, Moodle 서버(로컬과 원격)가 구현되고 테스트되었습니다(850개 이상의 자동 테스트,
+v0.4: 아홉 가지 스킬과 Moodle 서버(로컬과 원격)가 구현되고 테스트되었습니다(850개 이상의 자동 테스트,
 CI 통과). 서버는 아직 실제 대학의 Moodle에서 시험해 보지 않았습니다.
 
 ## 연구자와 교수자를 위해

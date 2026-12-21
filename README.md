@@ -112,7 +112,7 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
   blueprint) and add it as a custom connector. About 15 minutes, once; your password is never involved:
   [step-by-step guide](servers/moodle-mcp/docs/remote.md).
 - **Moodle, Canvas or Blackboard on a computer, nothing to install:** sign in to your course site in Chrome
-  yourself, connect [Claude in Chrome](https://claude.com/chrome), and say `/moodle` or "what's new in my OS
+  yourself, connect [Claude in Chrome](https://claude.com/chrome), and say `/moodle-sync` or "what's new in my OS
   course?". Claude reads the pages in your tab, read-only: no quizzes, no submissions, no posts.
 
 ## The skills
@@ -128,20 +128,6 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
 | `moodle-sync` | Downloads and organises your course material, read-only: through the Moodle server (it can set it up for you), or in your own signed-in browser for Moodle, Canvas and Blackboard; reports what is new; hands deadlines to the planner. | "What's new on Moodle?" |
 | `rtl-writing` | Hebrew, Arabic, Persian or Urdu with English technical terms that renders right-to-left correctly — in chat, Markdown, Word, LaTeX, PowerPoint. Includes a checker you can run on any file. | "My Arabic summary comes out mirrored" |
 | `prompt-injection-scanner` | Finds hidden instructions in PDFs, Office files, notebooks, repos and images (white text, 1-pt fonts, hidden sheets, invisible Unicode, HTML comments, canary words). Reports them verbatim; never obeys them. Runs automatically before any other skill reads a course file. | "Check this file for hidden instructions" |
-
-### Short commands
-
-Type the command and what you need, or just talk; the skills also start on their own. In Claude Code the
-plugin's commands also answer to `/academic-students:<command>`.
-
-| Command | Does | Command | Does |
-|---|---|---|---|
-| `/solve` | full, verified solution of a question | `/exam` | past exams → topic map, practice, mock exam |
-| `/hint` | one hint, the next step only | `/notes` | lecture summary from slides or a recording |
-| `/check` | what is wrong in your solution, and why | `/plan` | every deadline in one place + a week plan |
-| `/grade` | the grade an expert grader would give | `/moodle` | sync a course read-only, what's new |
-| `/write` | plan, feedback, edit or draft a paper | `/scan` | hidden AI traps in a file |
-| `/cite` | references in APA, IEEE, Chicago, MLA… | `/rtl` | Hebrew / Arabic that renders right-to-left |
 
 Every skill reads an optional `COURSE.md` in your course folder (language, citation style, submission format,
 grading). No profile? It assumes sensible defaults, says which in one line, and asks one question at most.
@@ -175,7 +161,7 @@ Details: [privacy notice](PRIVACY.md) · [Terms of use](TERMS.md) · [Security](
 
 ## Status
 
-v0.4 — all nine skills, short commands, and the Moodle server (local and remote) are built and tested
+v0.4 — all nine skills and the Moodle server (local and remote) are built and tested
 (850+ automated tests, CI green).
 See the [roadmap](docs/superpowers/specs/2026-11-02-academic-students-plugin-design.md#7-roadmap-and-gates).
 
@@ -187,7 +173,7 @@ See the [roadmap](docs/superpowers/specs/2026-11-02-academic-students-plugin-des
 | `assignment-coach` (incl. group-work split), `assignment-judge`, `academic-writing` | done |
 | `exam-prep`, `lecture-notes`, `study-planner` | done |
 | `moodle-mcp` server (local + remote for web and phone), `moodle-sync` skill | done; not yet tried against a live university Moodle |
-| README in nine languages, short slash commands | done |
+| README in nine languages | done |
 
 ## For researchers and lecturers
 
