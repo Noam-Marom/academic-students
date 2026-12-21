@@ -21,13 +21,13 @@ def _skill():
     return yaml.safe_load(m.group(1)), m.group(2), text
 
 
-def test_frontmatter_is_portable_bilingual_and_names_its_boundaries():
+def test_frontmatter_is_portable_and_names_its_boundaries():
     fm, _, _ = _skill()
     assert set(fm) <= {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
     assert fm["name"] == "assignment-judge"
     desc = fm["description"]
     assert len(desc) <= 1024
-    for phrase in ["מה הציון", "professor", "what grade would", "assignment-coach", "academic-writing", "exam-prep"]:
+    for phrase in ["professor", "what grade would", "assignment-coach", "academic-writing", "exam-prep"]:
         assert phrase in desc, phrase
     assert re.search(r"do not|not for", desc, re.I)
 

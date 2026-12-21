@@ -18,7 +18,7 @@ def test_description_names_the_rtl_languages_and_the_old_command():
     assert fm["name"] == "rtl-writing"
     d = fm["description"]
     assert len(d) <= 1024
-    for key in ["Hebrew", "Arabic", "Persian", "Urdu", "/hebrew-with-english", "/rtl-writing", "עברית", "العربية"]:
+    for key in ["Hebrew", "Arabic", "Persian", "Urdu", "/hebrew-with-english", "/rtl-writing"]:
         assert key in d, key
 
 

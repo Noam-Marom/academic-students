@@ -1,6 +1,6 @@
 ---
 name: moodle-sync
-description: "Pull the student's course material from Moodle (or Canvas / Blackboard, through the browser) into an organised folder, read-only, and report what is new — files, assignments with due dates, announcements, grades, upcoming deadlines — then hand the deadlines to study-planner. Uses the plugin's moodle MCP server when connected; otherwise sets the server up (uv after a yes; the student logs in in their own terminal) or reads Moodle in the student's own browser. Use it whenever the student says \"תוריד לי את החומר מהמודל\", \"מה חדש במודל\", \"תסנכרן את הקורס\", \"מה ההגשות שלי במודל\", \"הגשות מהמודל\", \"מתי הבוחן נסגר\", \"sync moodle\", \"download my course files\", \"what's new on Moodle\", \"Moodle deadlines\", \"sync Canvas\", or pastes a Moodle or Canvas link. Never answers quizzes, never submits, never asks for or accepts a password (login is a terminal command). Not for: how to submit on Moodle, answering a quiz (refuse), solving the downloaded assignment (assignment-coach), planning the week (study-planner)."
+description: "Brings a course's material from Moodle (or Canvas and Blackboard, through the browser) into an organised folder, read-only, and reports what is new: files, assignments and due dates, announcements and grades. Use when a student says \"what's new on Moodle?\", \"download my course files\", \"my Moodle deadlines\" or pastes a Moodle link. Never answers quizzes, submits or asks for a password. Not for solving the downloaded assignment (assignment-coach) or planning the week (study-planner)."
 license: MIT
 ---
 
@@ -34,10 +34,10 @@ would cost real work (one question at most). Read a reference only when the step
 
 ## Workflow
 
-1. **Connect** — in the order of `references/connect.md`: the `moodle` tools if present; else, with a shell
-   on the student's computer, `scripts/setup_check.py` lists what is missing and the assistant installs `uv`
-   after a yes, while the student runs the login in their own terminal; else Moodle in the student's own
-   signed-in browser (`references/via-browser.md`, read-only); else Moodle's exports
+1. **Connect** — in the order of `references/connect.md`: the `moodle` tools if present; else Moodle in the
+   student's own signed-in browser (`references/via-browser.md`, read-only, no token); else, with a shell on
+   the student's computer, `scripts/setup_check.py` lists what is missing and the assistant installs `uv`
+   after a yes, while the student runs the login in their own terminal; else Moodle's exports
    (`references/without-mcp.md`). A course on Canvas or Blackboard → `references/other-lms.md`.
 2. **Status first.** Call `moodle_status`. If `logged_in` is false or `error` is `auth`, give the student the
    `how_to_login` command verbatim to run in their own terminal, and wait. Never ask for the password in chat;

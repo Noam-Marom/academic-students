@@ -24,13 +24,13 @@ def _skill():
     return yaml.safe_load(m.group(1)), m.group(2)
 
 
-def test_frontmatter_portable_and_description_bilingual_with_boundary():
+def test_frontmatter_portable_and_description_with_boundary():
     fm, _ = _skill()
     assert set(fm) <= {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
     assert fm["name"] == "academic-writing"
     desc = fm["description"]
-    assert len(desc) <= 1024 and HEB.search(desc)
-    for phrase in ["עבודה סמינריונית", "רשימת מקורות", "seminar paper", "references"]:
+    assert len(desc) <= 1024
+    for phrase in ["seminar paper", "references"]:
         assert phrase in desc, phrase
     assert "assignment-coach" in desc and re.search(r"discrete questions", desc)
     assert re.search(r"Do NOT", desc)

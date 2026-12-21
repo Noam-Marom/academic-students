@@ -44,7 +44,7 @@ def test_readme_covers_web_and_phone_academics_and_current_numbers():
     for heading in ["## Use it on the web and your phone", "## For researchers and lecturers"]:
         assert heading in text, heading
     web = text.split("## Use it on the web and your phone")[1].split("\n## ")[0]
-    assert "servers/moodle-mcp/docs/remote.md" in web and "Claude in Chrome" in web
+    assert "Claude in Chrome" in web and "phone" in web
     acad = text.split("## For researchers and lecturers")[1].split("\n## ")[0]
     assert "CITATION.cff" in acad and "benchmark" in acad
     for stale in ["asks at most two questions", "740+"]:

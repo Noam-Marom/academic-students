@@ -94,12 +94,10 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
 - **スキル：** [claude.ai](https://claude.ai) で一度プラグインを追加します（Plugins → Add → *Add marketplace* →
   `Noam-Marom/academic-students`）。iPhone では 設定 › Plugins からも追加・有効化できます。チャットで `/`
   を入力するか、そのまま頼んでください。
-- **スマートフォンやブラウザのタブで Moodle：** 同じ読み取り専用の Moodle サーバーを自分のアカウントに無料でデプロイし
-  （ワンクリックの [Render](https://render.com/deploy?repo=https://github.com/Noam-Marom/academic-students) テンプレート）、
-  カスタムコネクタとして追加します。約 15 分、一度だけ。パスワードは一切関わりません：[手順ガイド](servers/moodle-mcp/docs/remote.md)。
 - **パソコンで Moodle、Canvas、Blackboard を、何もインストールせずに：** Chrome で自分でログインし、
   [Claude in Chrome](https://claude.com/chrome) を接続して、`/moodle-sync` や「授業の新着は？」と頼みます。Claude
   はあなたのタブのページを読むだけです：小テストも提出も投稿もしません。
+- **スマートフォンで Moodle：** まだ対応していません。パソコンの Chrome かデスクトップアプリを使ってください。
 
 ## スキル
 
@@ -130,14 +128,13 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
 ## 何を実行し、何を送るか
 
 - **スキルのスクリプト** はあなたのファイルに対してローカルで動く Python です。ネットワーク通信はせず、プラグインにテレメトリーはありません。
-- **リモート Moodle サーバー**（任意、Web とスマートフォン用）は、あなたが自分のアカウントにデプロイしたサービス上で動きます。トークンはそのサービスのシークレット設定に置かれ、あなたの Moodle とだけ通信します。
 - **ローカル Moodle サーバー** はあなたの Moodle サイトとだけ読み取り専用で通信し、トークンは OS のキーチェーンに保存されます。
 
 詳細：[プライバシー](PRIVACY.md) · [利用規約](TERMS.md) · [セキュリティ](SECURITY.md)。
 
 ## 状況
 
-v0.4：9 つのスキルと Moodle サーバー（ローカルとリモート）は実装・テスト済みです（850 以上の自動テスト、
+v0.4：9 つのスキルと Moodle サーバーは実装・テスト済みです（850 以上の自動テスト、
 CI は成功）。サーバーはまだ実際の大学の Moodle では試していません。
 
 ## 研究者と教員の方へ

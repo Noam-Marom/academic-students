@@ -95,12 +95,10 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
 - **스킬:** [claude.ai](https://claude.ai)에서 플러그인을 한 번 추가합니다(Plugins → Add → *Add marketplace* →
   `Noam-Marom/academic-students`). iPhone에서는 설정 › Plugins에서도 플러그인을 추가하고 켤 수 있습니다. 채팅에서
   `/`를 입력하거나 그냥 요청하세요.
-- **휴대폰이나 브라우저 탭에서 Moodle:** 같은 읽기 전용 Moodle 서버를 내 계정에 무료로 배포하고(원클릭
-  [Render](https://render.com/deploy?repo=https://github.com/Noam-Marom/academic-students) 템플릿) 맞춤 커넥터로
-  추가합니다. 약 15분, 한 번만 하면 되고 비밀번호는 전혀 쓰이지 않습니다: [단계별 안내](servers/moodle-mcp/docs/remote.md).
 - **컴퓨터에서 Moodle, Canvas, Blackboard를 설치 없이:** Chrome에서 직접 로그인하고
   [Claude in Chrome](https://claude.com/chrome)을 연결한 뒤 `/moodle-sync` 또는 "내 강의에 새로 올라온 거 있어?"라고
   말하세요. Claude는 내 탭의 페이지를 읽기만 합니다: 퀴즈, 제출, 게시 없음.
+- **휴대폰에서 Moodle:** 아직 지원하지 않습니다. 컴퓨터의 Chrome이나 데스크톱 앱을 사용하세요.
 
 ## 스킬
 
@@ -131,14 +129,13 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
 ## 무엇을 실행하고 무엇을 보내는가
 
 - **스킬의 스크립트**는 내 파일에서 로컬로 실행되는 Python입니다. 네트워크 요청을 하지 않으며 플러그인에는 원격 측정이 없습니다.
-- **원격 Moodle 서버**(선택, 웹과 휴대폰용)는 내 계정에 배포한 서비스에서 실행됩니다. 토큰은 그 서비스의 비밀 설정에 있고, 서버는 내 Moodle과만 통신합니다.
 - **로컬 Moodle 서버**는 내 Moodle 사이트와만 읽기 전용으로 통신하며, 토큰은 OS 키체인에 저장됩니다.
 
 자세히: [개인정보](PRIVACY.md) · [이용 약관](TERMS.md) · [보안](SECURITY.md).
 
 ## 현황
 
-v0.4: 아홉 가지 스킬과 Moodle 서버(로컬과 원격)가 구현되고 테스트되었습니다(850개 이상의 자동 테스트,
+v0.4: 아홉 가지 스킬과 Moodle 서버가 구현되고 테스트되었습니다(850개 이상의 자동 테스트,
 CI 통과). 서버는 아직 실제 대학의 Moodle에서 시험해 보지 않았습니다.
 
 ## 연구자와 교수자를 위해

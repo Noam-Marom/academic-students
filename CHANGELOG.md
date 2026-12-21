@@ -7,18 +7,16 @@ All notable changes to this plugin are recorded here. Format: [Keep a Changelog]
 ## [0.4.0] - 2026-12-21
 
 ### Added
-- **Moodle on the web and the phone.** `moodle-mcp serve --http` runs the same read-only server on a free host the
-  student deploys under their own account (one-click Render blueprint, `render.yaml`), added to claude.ai as a
-  custom connector. Credentials come from the host's secret settings, every request needs a bearer key of at
-  least 32 characters, and tools that would write files to the host are left out. `moodle-mcp export-env` writes
-  the token into a new private file for that host and never prints it. Guide: `servers/moodle-mcp/docs/remote.md`.
 - **README in seven more languages:** 简体中文, Español, Português, Français, 日本語, 한국어, العربية (Arabic checked
   right-to-left).
 - **For researchers and lecturers** section in the README, and `CITATION.cff`.
 
 ### Changed
-- `moodle-sync` offers the remote connector on the web and phone, and the browser path starts with what the
-  student does first (sign in to Moodle in Chrome, connect Claude in Chrome).
+- `moodle-sync` tries the student's own signed-in browser (Claude in Chrome: no token, nothing to install) right
+  after an already connected server, and the browser path starts with what the student does first.
+- Every skill's description (the brief shown when you browse skills) is rewritten in English only: the first
+  sentence says what the skill does, then when to use it and what it is not for. All nine are under 640
+  characters (they were up to 1,008).
 - README pitch: you decide how much help you get; stale numbers fixed.
 - Gemini extension: no Canvas claim beyond the browser path; the Moodle server runs with `uv run --frozen`.
 

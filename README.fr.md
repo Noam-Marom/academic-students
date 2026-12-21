@@ -99,13 +99,10 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
 - **Les skills :** ajoutez le plugin une fois sur [claude.ai](https://claude.ai) (Plugins → Add → *Add
   marketplace* → `Noam-Marom/academic-students`). Sur iPhone, vous pouvez aussi ajouter et activer des plugins dans
   Réglages › Plugins. Dans le chat, tapez `/` ou demandez simplement.
-- **Moodle sur le téléphone ou dans un onglet :** déployez gratuitement le même serveur Moodle en lecture seule sur
-  votre propre compte (modèle [Render](https://render.com/deploy?repo=https://github.com/Noam-Marom/academic-students)
-  en un clic) et ajoutez-le comme connecteur personnalisé. Environ 15 minutes, une seule fois ; votre mot de passe
-  n'intervient jamais : [guide pas à pas](servers/moodle-mcp/docs/remote.md).
 - **Moodle, Canvas ou Blackboard sur l'ordinateur, sans rien installer :** connectez-vous vous-même dans Chrome,
   reliez [Claude in Chrome](https://claude.com/chrome) et dites `/moodle-sync` ou « quoi de neuf dans mon cours ? ».
   Claude lit les pages de votre onglet, en lecture seule : pas de quiz, pas de dépôt, pas de message.
+- **Moodle sur le téléphone :** pas encore ; utilisez un ordinateur avec Chrome ou l'application de bureau.
 
 ## Les skills
 
@@ -139,8 +136,6 @@ tromper.
 
 - **Les scripts des skills** sont du Python exécuté localement sur vos fichiers. Ils ne font aucune requête réseau
   et le plugin n'a aucune télémétrie.
-- **Le serveur Moodle distant** (facultatif, pour le web et le téléphone) tourne sur un service que vous déployez
-  sur votre propre compte ; le jeton est dans les paramètres secrets de ce service, qui ne parle qu'à votre Moodle.
 - **Le serveur Moodle local** ne parle qu'à votre site Moodle, en lecture seule ; le jeton est dans le trousseau du
   système.
 
@@ -148,7 +143,7 @@ Détails : [confidentialité](PRIVACY.md) · [conditions](TERMS.md) · [sécurit
 
 ## État
 
-v0.4 : les neuf skills et le serveur Moodle (local et distant) sont construits et testés
+v0.4 : les neuf skills et le serveur Moodle sont construits et testés
 (plus de 850 tests automatiques, CI au vert). Le serveur n'a pas encore été essayé sur le Moodle réel d'une
 université.
 

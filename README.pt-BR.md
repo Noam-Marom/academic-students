@@ -96,13 +96,10 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
 - **As skills:** adicione o plugin uma vez no [claude.ai](https://claude.ai) (Plugins → Add → *Add marketplace* →
   `Noam-Marom/academic-students`). No iPhone também dá para adicionar e ativar plugins em Ajustes › Plugins. No
   chat, digite `/` ou simplesmente peça.
-- **Moodle no celular ou numa aba do navegador:** publique de graça o mesmo servidor do Moodle somente leitura na
-  sua própria conta (modelo do [Render](https://render.com/deploy?repo=https://github.com/Noam-Marom/academic-students)
-  em um clique) e adicione-o como conector personalizado. Cerca de 15 minutos, uma vez; sua senha nunca entra
-  nisso: [guia passo a passo](servers/moodle-mcp/docs/remote.md).
 - **Moodle, Canvas ou Blackboard no computador, sem instalar nada:** entre você mesmo no Chrome, conecte o
   [Claude in Chrome](https://claude.com/chrome) e diga `/moodle-sync` ou "o que há de novo na minha disciplina?". O
   Claude lê as páginas da sua aba, somente leitura: sem questionários, sem entregas, sem postagens.
+- **Moodle no celular:** ainda não; use um computador com Chrome ou o app para desktop.
 
 ## As skills
 
@@ -135,8 +132,6 @@ Regras de projeto aplicadas por instruções e testes, não garantias: o modelo 
 
 - **Os scripts das skills** são Python executado localmente nos seus arquivos. Não fazem requisições de rede e o
   plugin não tem telemetria.
-- **O servidor remoto do Moodle** (opcional, para web e celular) roda num serviço que você publica na sua própria
-  conta; o token fica nas configurações secretas desse serviço, que só conversa com o seu Moodle.
 - **O servidor local do Moodle** só conversa com o seu site do Moodle, com chamadas somente leitura; o token fica
   no chaveiro do sistema.
 
@@ -144,7 +139,7 @@ Detalhes: [privacidade](PRIVACY.md) · [termos](TERMS.md) · [segurança](SECURI
 
 ## Status
 
-v0.4: as nove skills e o servidor do Moodle (local e remoto) estão prontos e testados (mais de
+v0.4: as nove skills e o servidor do Moodle estão prontos e testados (mais de
 850 testes automáticos, CI verde). O servidor ainda não foi testado com o Moodle real de uma universidade.
 
 ## Para pesquisadores e professores

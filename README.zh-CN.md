@@ -87,12 +87,10 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
 
 - **技能：** 在 [claude.ai](https://claude.ai) 上添加一次插件（Plugins → Add → *Add marketplace* →
   `Noam-Marom/academic-students`）。在 iPhone 上也可以在 设置 › Plugins 中添加和启用插件。在聊天中输入 `/` 或直接提问。
-- **在手机或浏览器标签页中使用 Moodle：** 在你自己的账户下免费部署同一个只读 Moodle 服务器（一键
-  [Render](https://render.com/deploy?repo=https://github.com/Noam-Marom/academic-students) 模板），并把它添加为自定义连接器。大约
-  15 分钟，只需一次；全程不涉及你的密码：[分步指南](servers/moodle-mcp/docs/remote.md)。
 - **在电脑上使用 Moodle、Canvas 或 Blackboard，无需安装：** 自己在 Chrome 中登录课程网站，连接
   [Claude in Chrome](https://claude.com/chrome)，然后输入 `/moodle-sync` 或"我的课程有什么新内容？"。Claude
   只读取你标签页中的页面：不做测验、不提交、不发帖。
+- **在手机上使用 Moodle：** 暂不支持；请在电脑上使用 Chrome 或桌面应用。
 
 ## 技能
 
@@ -123,14 +121,13 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
 ## 它运行什么、发送什么
 
 - **技能的脚本** 是在你本地文件上运行的 Python，不发起任何网络请求，插件也没有遥测。
-- **远程 Moodle 服务器**（可选，用于网页和手机）运行在你自己账户下部署的服务上；令牌保存在该服务的密钥设置中，它只与你的 Moodle 通信。
 - **本地 Moodle 服务器** 只与你的 Moodle 网站进行只读通信；令牌保存在系统钥匙串中。
 
 详情：[隐私说明](PRIVACY.md) · [使用条款](TERMS.md) · [安全](SECURITY.md)。
 
 ## 状态
 
-v0.4：九个技能和 Moodle 服务器（本地和远程）均已完成并经过测试（850 多个自动化测试，CI 通过）。服务器尚未在真实的大学 Moodle 上试用。
+v0.4：九个技能和 Moodle 服务器均已完成并经过测试（850 多个自动化测试，CI 通过）。服务器尚未在真实的大学 Moodle 上试用。
 
 ## 面向研究者和教师
 

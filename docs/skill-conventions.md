@@ -112,7 +112,7 @@ near-misses (adjacent skill, same keywords, different intent). Used by the skill
 |---|---|
 | Explain *why* in SKILL.md so Claude can generalise | write ALL-CAPS MUSTs with no reason |
 | Keep SKILL.md as workflow + routing | paste the whole reference into SKILL.md |
-| Put the Hebrew trigger phrases in the description | assume Hebrew users will type English keywords |
+| Write the description in English, first sentence = what the skill does (owner, 2026-12-21) | mix languages in the brief people see when they browse skills |
 | Generate fixtures in code | commit PDFs, DOCX or real assignments |
 | Degrade gracefully when a library is missing | crash with an ImportError the student has to read |
 | Return paths and summaries from scripts | dump megabytes of extracted text into the conversation |

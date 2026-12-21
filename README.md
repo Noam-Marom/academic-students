@@ -107,13 +107,10 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
 - **The skills:** add the plugin once on [claude.ai](https://claude.ai) (Plugins → Add → *Add marketplace* →
   `Noam-Marom/academic-students`). On iPhone you can also add and turn plugins on under Settings › Plugins. In a
   chat, type `/` or just ask.
-- **Moodle on the phone or in a browser tab:** deploy the same read-only Moodle server for free under your own
-  account (one-click [Render](https://render.com/deploy?repo=https://github.com/Noam-Marom/academic-students)
-  blueprint) and add it as a custom connector. About 15 minutes, once; your password is never involved:
-  [step-by-step guide](servers/moodle-mcp/docs/remote.md).
 - **Moodle, Canvas or Blackboard on a computer, nothing to install:** sign in to your course site in Chrome
   yourself, connect [Claude in Chrome](https://claude.com/chrome), and say `/moodle-sync` or "what's new in my OS
   course?". Claude reads the pages in your tab, read-only: no quizzes, no submissions, no posts.
+- **Moodle on the phone:** not yet. Use a computer with Chrome (above) or the desktop app.
 
 ## The skills
 
@@ -146,9 +143,7 @@ These are design rules enforced by instructions and tests, not guarantees: the u
 
 - **The skills' scripts** are plain Python that run locally on your files (scanning, checking, scoring,
   formatting). They make no network requests, and the plugin has no telemetry.
-- **The remote Moodle server** (optional, for the web and phone) runs on a host you deploy under your own
-  account; your token sits in that host's secret settings, and the server talks only to your Moodle.
-- **The local Moodle server** (Claude Code and the desktop app) talks only to your own Moodle site, at the
+- **The Moodle server** (Claude Code and the desktop app only) talks only to your own Moodle site, at the
   address you log in to, with read-only web-service calls. Its token is kept in your OS keychain; files it
   downloads go to your course folder.
 - **Installing the Moodle server:** `uv` installs its Python dependencies from PyPI, pinned by the committed
@@ -161,7 +156,7 @@ Details: [privacy notice](PRIVACY.md) · [Terms of use](TERMS.md) · [Security](
 
 ## Status
 
-v0.4 — all nine skills and the Moodle server (local and remote) are built and tested
+v0.4 — all nine skills and the Moodle server are built and tested
 (850+ automated tests, CI green).
 See the [roadmap](docs/superpowers/specs/2026-11-02-academic-students-plugin-design.md#7-roadmap-and-gates).
 
@@ -172,7 +167,7 @@ See the [roadmap](docs/superpowers/specs/2026-11-02-academic-students-plugin-des
 | `prompt-injection-scanner` (+ `--quick` gate, Hebrew patterns, benchmark) | done |
 | `assignment-coach` (incl. group-work split), `assignment-judge`, `academic-writing` | done |
 | `exam-prep`, `lecture-notes`, `study-planner` | done |
-| `moodle-mcp` server (local + remote for web and phone), `moodle-sync` skill | done; not yet tried against a live university Moodle |
+| `moodle-mcp` server, `moodle-sync` skill | done; not yet tried against a live university Moodle |
 | README in nine languages | done |
 
 ## For researchers and lecturers

@@ -97,13 +97,10 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
 - **Las skills:** añade el plugin una vez en [claude.ai](https://claude.ai) (Plugins → Add → *Add marketplace* →
   `Noam-Marom/academic-students`). En iPhone también puedes añadir y activar plugins en Ajustes › Plugins. En el
   chat, escribe `/` o simplemente pide lo que necesitas.
-- **Moodle en el móvil o en una pestaña del navegador:** despliega gratis el mismo servidor de Moodle de solo
-  lectura en tu propia cuenta (plantilla de [Render](https://render.com/deploy?repo=https://github.com/Noam-Marom/academic-students)
-  en un clic) y añádelo como conector personalizado. Unos 15 minutos, una sola vez; tu contraseña nunca interviene:
-  [guía paso a paso](servers/moodle-mcp/docs/remote.md).
 - **Moodle, Canvas o Blackboard en el ordenador, sin instalar nada:** inicia sesión tú mismo en Chrome, conecta
   [Claude in Chrome](https://claude.com/chrome) y escribe `/moodle-sync` o "¿qué hay de nuevo en mi curso?". Claude lee
   las páginas de tu pestaña, solo lectura: sin cuestionarios, sin entregas, sin publicaciones.
+- **Moodle en el móvil:** todavía no; usa un ordenador con Chrome o la app de escritorio.
 
 ## Las skills
 
@@ -136,8 +133,6 @@ Reglas de diseño aplicadas con instrucciones y pruebas, no garantías: el model
 
 - **Los scripts de las skills** son Python que se ejecuta localmente sobre tus archivos. No hacen peticiones de red
   y el plugin no tiene telemetría.
-- **El servidor remoto de Moodle** (opcional, para web y móvil) corre en un servicio que despliegas en tu propia
-  cuenta; el token vive en los ajustes secretos de ese servicio, que solo habla con tu Moodle.
 - **El servidor local de Moodle** solo habla con tu sitio de Moodle, con llamadas de solo lectura; el token queda
   en el llavero del sistema.
 
@@ -145,7 +140,7 @@ Detalles: [privacidad](PRIVACY.md) · [términos](TERMS.md) · [seguridad](SECUR
 
 ## Estado
 
-v0.4: las nueve skills y el servidor de Moodle (local y remoto) están construidos y probados
+v0.4: las nueve skills y el servidor de Moodle están construidos y probados
 (más de 850 pruebas automáticas, CI en verde). El servidor aún no se ha probado contra el Moodle real de una
 universidad.
 

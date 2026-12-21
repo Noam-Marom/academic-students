@@ -12,8 +12,8 @@ Tell the student what to do first, in these words or close to them:
 2. Make sure Claude in Chrome (the browser extension) is installed and connected to this chat.
 3. Tell me the course name. I only read: no quiz, no submission, no post.
 
-No browser tool in this chat (for example on the phone) → `connect.md` step 3 (remote connector) or step 5
-(Moodle's exports).
+No browser tool in this chat (for example on the phone) → `connect.md` step 3 (the server, on a computer with a
+shell) or step 4 (Moodle's exports).
 
 ## Rules that do not bend
 

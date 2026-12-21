@@ -19,13 +19,13 @@ def _skill():
     return yaml.safe_load(m.group(1)), m.group(2)
 
 
-def test_frontmatter_is_portable_and_description_is_bilingual_and_pushy():
+def test_frontmatter_is_portable_and_description_is_pushy():
     fm, _ = _skill()
     assert set(fm) <= {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
     assert fm["name"] == "assignment-coach"
     desc = fm["description"]
     assert len(desc) <= 1024
-    for phrase in ["יש לי מטלה", "תפתור לי", "איך מתחילים", "break down", "check my solution"]:
+    for phrase in ["break down", "check my solution", "hint", "solve"]:
         assert phrase in desc, phrase
     # the boundary with academic-writing (spec §4.3) must be in the description itself
     assert "academic-writing" in desc

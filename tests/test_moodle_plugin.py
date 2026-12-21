@@ -34,11 +34,11 @@ def test_moodle_sync_skill_files_exist():
         assert (ROOT / "servers/moodle-mcp" / rel).exists(), rel
 
 
-def test_moodle_sync_description_is_bilingual():
+def test_moodle_sync_description_names_moodle_in_english():
     text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
     fm = yaml.safe_load(text.split("---", 2)[1])
     desc = fm["description"]
-    assert any("֐" <= ch <= "׿" for ch in desc), "description needs Hebrew trigger phrases"
+    assert not any("֐" <= ch <= "׿" for ch in desc), "the brief is English only (owner, 2026-12-21)"
     assert "moodle" in desc.lower()
 
 
@@ -67,14 +67,19 @@ def test_trigger_evals_twenty_queries_with_near_miss_negatives():
     assert len({q["query"] for q in data}) == 20
 
 
-def test_connect_order_is_server_then_auto_setup_then_browser_then_exports():
+def test_connect_order_is_server_then_browser_then_setup_then_exports():
+    """Owner's call 2026-12-21: the student's own browser (no token, no install) comes right after a connected server."""
     body = (SKILL / "SKILL.md").read_text(encoding="utf-8").split("## Workflow", 1)[1].split("\n## ", 1)[0]
     first = body.split("\n2. ", 1)[0]
     for key in ["scripts/setup_check.py", "references/connect.md", "references/via-browser.md",
                 "references/without-mcp.md"]:
         assert key in first, key
     connect = (SKILL / "references/connect.md").read_text(encoding="utf-8")
-    assert connect.index("setup_check.py") < connect.index("via-browser.md") < connect.index("without-mcp.md")
+    assert connect.index("moodle_status") < connect.index("via-browser.md") < connect.index("setup_check.py") \
+        < connect.index("without-mcp.md")
+    assert "remote" not in connect.lower() and "render" not in connect.lower()
+    s = body.split("\n2. ", 1)[0]
+    assert s.index("via-browser.md") < s.index("setup_check.py")
     assert "ask" in connect.lower() and "never" in connect.lower()
 
 

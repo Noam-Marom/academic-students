@@ -16,9 +16,6 @@ hold no copy of anything you do with the plugin.
   or, where none exists, in `~/.config/moodle-mcp/credentials.json` (readable only by you).
   `moodle-mcp logout <site>` deletes it. Your password is sent only once, to your Moodle's own `login/token.php`
   (or, with single sign-on, typed only into your Moodle's page in your browser), and is never stored.
-- **Remote Moodle server** (optional, for claude.ai on the web and phone): runs on a host you deploy under your
-  own account, never on a server of ours. Your Moodle token is stored in that host's secret settings, the server
-  answers only requests carrying your API key, and it talks only to your Moodle, read-only.
 - **Browser mode** (Moodle, Canvas, Blackboard) uses your own signed-in browser through your assistant.
 - **Calendars:** an `.ics` file is written to your folder; Google Calendar is written only after your explicit
   yes, under Google's policy.

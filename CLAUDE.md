@@ -28,7 +28,7 @@ anything; then read the spec and the plan for the area you touch.
 | 3 Core | assignment-coach, academic-writing | done |
 | 4 Support | exam-prep, lecture-notes, study-planner | done |
 | 5 Moodle | moodle-mcp server, moodle-sync skill | done |
-| 2026-12-21 web-phone-commands-i18n | remote Moodle server, 7 README translations, CITATION.cff | done |
+| 2026-12-21 web-phone-commands-i18n | browser-first Moodle, 7 README translations, CITATION.cff | done |
 
 Update this table in the same commit that finishes a plan.
 
@@ -59,7 +59,6 @@ Update this table in the same commit that finishes a plan.
 .claude-plugin/          plugin.json (manifest), marketplace.json (this repo is its own marketplace), icon.png
 .mcp.json                registers servers/moodle-mcp (Claude Code / desktop only)
 skills/<name>/           SKILL.md + references/ + scripts/ + tests/   (one folder = one skill)
-render.yaml              free one-click deploy of the remote Moodle server (servers/moodle-mcp/Dockerfile)
 evals/<name>/<case>/     behaviour evals per skill (outside skills/: `claude plugin eval` refuses an eval dir there)
 servers/moodle-mcp/      Python package moodle_mcp (FastMCP), its tests, docs/moodle-ws-facts.md
 shared/                  SOURCE OF TRUTH: disciplines/*.md, COURSE.template.md, sync.json
@@ -118,7 +117,7 @@ Optional libraries used by some scripts/tests (`pip install -e ".[extras]"` or i
 ## Writing a new skill (checklist)
 
 1. Read `docs/skill-conventions.md` and the plan task that defines the skill's interfaces.
-2. Create `skills/<name>/SKILL.md` with the six-section body and a pushy bilingual description.
+2. Create `skills/<name>/SKILL.md` with the six-section body and an English description: its first sentence says what the skill does (it is the brief people see when they browse skills), then "Use when…" and "Not for…"; `tests/test_skill_briefs.py` guards it.
 3. For every script: `tests/test_<script>.py` first, then the script, `--json`, exit codes 0/1/2.
 4. Add `evals/<name>/<case>/` folders (top level, never inside `skills/`) (prompt.md, case.yaml, graders/) and `tools/trigger_evals/<name>.json`.
 5. If it needs discipline packs or the course template, add it to `shared/sync.json` and run the sync.
@@ -127,5 +126,5 @@ Optional libraries used by some scripts/tests (`pip install -e ".[extras]"` or i
 ## Language
 
 Code, SKILL.md, references, the README and every public doc are in English. Hebrew appears only where it is
-functional (trigger phrases in skill descriptions, the Hebrew glossaries, RTL test fixtures). When you write Hebrew prose into a Markdown file, every line must start with a Hebrew word
+functional (the Hebrew glossaries, RTL test fixtures); skill descriptions are English only. When you write Hebrew prose into a Markdown file, every line must start with a Hebrew word
 (see `skills/rtl-writing/SKILL.md`); `tests/test_hebrew_docs.py` enforces it for Hebrew documents.

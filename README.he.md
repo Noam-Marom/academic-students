@@ -91,8 +91,8 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
 ## שימוש בדפדפן ובטלפון
 
 - **הסקילים:** מוסיפים את הפלאגין פעם אחת ב-[claude.ai](https://claude.ai) (דרך Plugins, ואז Add, ואז *Add marketplace* עם `Noam-Marom/academic-students`). באייפון אפשר גם להוסיף ולהפעיל פלאגינים בהגדרות, תחת Plugins. בצ'אט מקלידים `/` או פשוט מבקשים.
-- **מודל בטלפון או בלשונית דפדפן:** מעלים בחינם את אותו שרת Moodle לקריאה בלבד, תחת החשבון שלך (תבנית של [Render](https://render.com/deploy?repo=https://github.com/Noam-Marom/academic-students) בלחיצה אחת), ומוסיפים אותו כמחבר מותאם אישית. בערך רבע שעה, פעם אחת, והסיסמה שלך לא מעורבת בכלל: [המדריך המלא](servers/moodle-mcp/docs/remote.md).
 - **מערכות Moodle, ‏Canvas או Blackboard במחשב, בלי להתקין כלום:** מתחברים בעצמך לאתר הקורס ב-Chrome, מחברים את [Claude in Chrome](https://claude.com/chrome), וכותבים `/moodle-sync` או "מה חדש בקורס מערכות הפעלה?". ‏Claude קורא את הדפים בלשונית שלך, לקריאה בלבד: בלי בחנים, בלי הגשות ובלי פרסומים.
+- **מודל בטלפון:** עדיין אין דרך פשוטה. משתמשים במחשב עם Chrome (למעלה) או באפליקציה למחשב.
 
 ## הסקילים
 
@@ -123,8 +123,7 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
 ## מה הוא מריץ ומה הוא שולח
 
 - **הסקריפטים של הסקילים** הם Python רגיל שרץ מקומית על הקבצים שלך (סריקה, בדיקה, חישוב ציון ועיצוב). הם לא שולחים שום בקשה לרשת, ואין לפלאגין שום טלמטריה.
-- **שרת ה-Moodle המרוחק** (אופציונלי, לדפדפן ולטלפון) רץ על שרת שאתה מעלה תחת החשבון שלך. הטוקן שלך נשמר בהגדרות הסודיות של השרת הזה, והוא מדבר רק עם ה-Moodle שלך.
-- **שרת ה-Moodle המקומי** (ב-Claude Code ובאפליקציה) מדבר רק עם אתר ה-Moodle שלך, בכתובת שאליה התחברת, בקריאות לקריאה בלבד. הטוקן שלו נשמר במחזיק המפתחות של מערכת ההפעלה, והקבצים שהוא מוריד נשמרים בתיקיית הקורס.
+- **שרת ה-Moodle** (רק ב-Claude Code ובאפליקציה) מדבר רק עם אתר ה-Moodle שלך, בכתובת שאליה התחברת, בקריאות לקריאה בלבד. הטוקן שלו נשמר במחזיק המפתחות של מערכת ההפעלה, והקבצים שהוא מוריד נשמרים בתיקיית הקורס.
 - **בהתקנת שרת ה-Moodle** הכלי `uv` מתקין את התלויות שלו ב-Python מ-PyPI, בגרסאות שנעולות בקובץ `uv.lock` שבריפו.
 - **תמלול הקלטות** (אופציונלי, ב-lecture-notes) רץ מקומית עם `faster-whisper` אם מתקינים אותו. בפעם הראשונה הספרייה מורידה את מודל הדיבור שלה מ-Hugging Face. ההקלטה עצמה לא יוצאת מהמחשב, והתמלול נקרא על ידי עוזר ה-AI כמו כל טקסט אחר.
 
@@ -132,7 +131,7 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
 
 ## סטטוס
 
-גרסה 0.4: כל תשעת הסקילים ושרת ה-Moodle (מקומי ומרוחק) בנויים ונבדקים (יותר מ-850 בדיקות אוטומטיות, ה-CI ירוק). ראו את [מפת הדרכים](docs/superpowers/specs/2026-11-02-academic-students-plugin-design.md#7-roadmap-and-gates).
+גרסה 0.4: כל תשעת הסקילים ושרת ה-Moodle בנויים ונבדקים (יותר מ-850 בדיקות אוטומטיות, ה-CI ירוק). ראו את [מפת הדרכים](docs/superpowers/specs/2026-11-02-academic-students-plugin-design.md#7-roadmap-and-gates).
 
 | תחום | מצב |
 |---|---|
@@ -141,7 +140,7 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
 | הסקיל `prompt-injection-scanner` (כולל בדיקה מהירה עם `--quick`, תבניות בעברית ומדד ביצועים) | הושלם |
 | הסקילים `assignment-coach` (כולל חלוקת עבודה בקבוצה), `assignment-judge` ו-`academic-writing` | הושלם |
 | הסקילים `exam-prep`, ‏`lecture-notes` ו-`study-planner` | הושלם |
-| השרת `moodle-mcp` (מקומי, ומרוחק לדפדפן ולטלפון) והסקיל `moodle-sync` | הושלם; עוד לא נוסה מול Moodle אמיתי של אוניברסיטה |
+| השרת `moodle-mcp` והסקיל `moodle-sync` | הושלם; עוד לא נוסה מול Moodle אמיתי של אוניברסיטה |
 | קובץ README בתשע שפות | הושלם |
 
 ## לחוקרים ולמרצים

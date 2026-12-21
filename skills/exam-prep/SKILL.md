@@ -1,6 +1,6 @@
 ---
 name: exam-prep
-description: "Turn past exams and course material into an exam-prep kit: a topic map (what was examined how often, for how many points, what is in the syllabus but never examined), new practice questions with full solutions, Anki flashcards, a seeded mock exam under course conditions, a formula sheet within the allowed page limit, and spaced-repetition review dates for study-planner. Use whenever a student mentions an upcoming exam or past exams, in Hebrew or English: \"יש לי מבחן\", \"מבחנים קודמים\", \"מועד א\", \"מועד ב\", \"תכין לי מבחן דמה\", \"דף נוסחאות\", \"כרטיסיות\", \"מה חשוב למבחן\", \"past exams\", \"mock exam\", \"formula sheet\", \"flashcards\", \"what to study for the final\". Also use when a folder named exams/ or files named moed/מועד are handed over. Do NOT use for a single homework question or an assignment with a due date (assignment-coach), for summarising lectures (lecture-notes), or for building a calendar of deadlines (study-planner, which this skill feeds)."
+description: "Turns past exams and course material into an exam-prep kit: a map of what is examined and how often, new practice questions with full solutions, a mock exam, flashcards, a formula sheet and spaced review dates. Use when a student mentions an upcoming exam or shares past exams: \"my exam is in two weeks\", \"make me a mock exam\", \"what should I study for the final?\". Not for homework questions (assignment-coach), lecture summaries (lecture-notes) or a deadline calendar (study-planner)."
 license: MIT
 ---
 

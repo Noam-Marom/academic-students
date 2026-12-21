@@ -19,7 +19,7 @@ def test_translation_mirrors_the_english_readme(code):
     text = (ROOT / f"README.{code}.md").read_text(encoding="utf-8")
     assert sections(text) == sections(EN)
     assert "](README.md)" in text and f"](README.{code}.md)" in EN
-    assert "docs/images/scanner-demo.gif" in text and "servers/moodle-mcp/docs/remote.md" in text
+    assert "docs/images/scanner-demo.gif" in text and "claude.com/chrome" in text
     for skill in ["assignment-coach", "assignment-judge", "prompt-injection-scanner", "moodle-sync"]:
         assert skill in text, skill
 
