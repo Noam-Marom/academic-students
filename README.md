@@ -69,7 +69,7 @@ Both answers land on the same grade; the difference is what the student can do w
 
 - **Claude Code:** `/plugin marketplace add Noam-Marom/academic-students`, then
   `/plugin install academic-students@noam-academic`.
-- **claude.ai / desktop app:** Customize → Plugins → Add → *Add marketplace* → *Add from a repository* →
+- **claude.ai / desktop app:** Plugins → Add → *Add marketplace* → *Add from a repository* →
   `Noam-Marom/academic-students`.
 
 **Codex, Cursor, GitHub Copilot, OpenCode and other agents** — the skills, through the open

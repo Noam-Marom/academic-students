@@ -61,7 +61,7 @@
 **ב-Claude** מתקינים את הפלאגין המלא (הסקילים ושרת ה-Moodle):
 
 - **ב-Claude Code:** מריצים `/plugin marketplace add Noam-Marom/academic-students` ואחר כך `/plugin install academic-students@noam-academic`.
-- **באתר claude.ai או באפליקציה:** נכנסים ל-Customize, משם ל-Plugins, לוחצים Add, בוחרים *Add marketplace* ואז *Add from a repository*, ומזינים `Noam-Marom/academic-students`.
+- **באתר claude.ai או באפליקציה:** נכנסים לעמוד Plugins, לוחצים Add, בוחרים *Add marketplace* ואז *Add from a repository*, ומזינים `Noam-Marom/academic-students`.
 
 **ב-Codex, ‏Cursor, ‏GitHub Copilot, ‏OpenCode ובסוכנים אחרים** מתקינים את הסקילים דרך המתקין הפתוח [`skills`](https://github.com/vercel-labs/skills) (דורש Node.js בגרסה 22 ומעלה), שמזהה לבד אילו סוכנים מותקנים אצלך:
 

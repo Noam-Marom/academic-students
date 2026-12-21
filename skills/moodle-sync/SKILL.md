@@ -83,7 +83,7 @@ it covers (from the course material), and practice questions through `exam-prep`
 - `references/folder-layout.md` — the folder layout `sync_course` writes and what the manifest records. Read it
   when explaining the folder or when another skill needs to find something in it.
 - `scripts/setup_check.py` — which setup steps remain on this machine (install uv with consent, the student's terminal login, reconnect), per OS; `--json`; exit 0 ready / 1 steps remain.
-- `references/connect.md` — the order to try: server, automatic setup, browser, exports. Read it in step 1.
+- `references/connect.md` — the order to try: connected server, browser, server setup, exports. Read it in step 1.
 - `references/via-browser.md` — using Moodle in the student's signed-in browser, read-only, when the server cannot run.
 - `references/other-lms.md` — Canvas and Blackboard: the same read-only workflow through the browser and their exports. Read it when the course is not on Moodle.
 - `references/without-mcp.md` — the fallback without the server: Moodle's "Download course content" zip,

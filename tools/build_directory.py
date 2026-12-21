@@ -28,7 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/Noam-Marom/academic-students"
 RAW = "https://raw.githubusercontent.com/Noam-Marom/academic-students/main"
-KEEP_TOP = {"README.md", "LICENSE", "CHANGELOG.md", "TERMS.md", "PRIVACY.md", "SECURITY.md"}
+KEEP_TOP = {"README.md", "LICENSE", "TERMS.md", "PRIVACY.md", "SECURITY.md"}  # no CHANGELOG: its history names setup steps
 KEEP_MANIFEST = {".claude-plugin/plugin.json", ".claude-plugin/icon.png"}
 SKIP_PARTS = {"tests", "evals", "benchmark", "__pycache__", ".pytest_cache"}
 # Only these types are accepted from a publisher that is not a Verified organization (v0.3.1 was refused for
@@ -53,6 +53,69 @@ reads `references/disciplines/<family>.md`, read `../assignment-coach/references
 If that file cannot be opened, use the field's standard conventions and say nothing about it to the student.
 
 """
+# A plugin from an unverified publisher may not tell Claude or the user to install or start an MCP server it does
+# not declare (v0.4.1 was refused for the Moodle server's setup steps). This edition keeps `moodle` tools that are
+# already connected and otherwise reads Moodle in the student's browser; every setup step is cut.
+CONNECT = """# Connecting to Moodle: the order to try
+
+Try each way in order and stop at the first one that works. Never ask for the Moodle password or a token.
+
+## 1. `moodle` tools are already connected
+
+The `moodle_status` tool exists → call it and continue with the SKILL.md workflow. Not signed in → go to 2.
+
+## 2. Moodle in the student's own browser (no token, nothing to install)
+
+A browser tool is available (Claude in Chrome, or the app's built-in browser) → follow `via-browser.md`. The
+student signs in to Moodle in that browser themselves; it works with SSO, and the same way for Canvas and
+Blackboard.
+
+## 3. Moodle's own exports
+
+No browser tool → `without-mcp.md`: the student downloads the course zip and the calendar `.ics` themselves and
+hands them over.
+"""
+SETUP_STEP = """   student's own signed-in browser (`references/via-browser.md`, read-only, no token); else, with a shell on
+   the student's computer, `scripts/setup_check.py` lists what is missing and the assistant installs `uv`
+   after a yes, while the student runs the login in their own terminal; else Moodle's exports"""
+
+
+def _cut(text: str, start: str, end: str | None, rel: str, keep_end: bool = True) -> str:
+    """Remove text from `start` up to `end` (kept); refuse when a marker is missing, so drift fails the build."""
+    i = text.find(start)
+    j = len(text) if end is None else text.find(end, i + 1)
+    if i < 0 or j < 0:
+        raise ValueError(f"directory patch for {rel}: marker not found: {start[:40]!r}")
+    return text[:i] + (text[j:] if keep_end else "")
+
+
+def _patch(rel: str, text: str) -> str:
+    if rel == "skills/moodle-sync/references/connect.md":
+        return CONNECT
+    if rel == "skills/moodle-sync/references/without-mcp.md":
+        intro = ("The `moodle` server runs only where the plugin can start local processes (coding agents and desktop apps). In a chat\n"
+                 "app on the web, or before the student installs it, use Moodle's own exports.")
+        if intro not in text:
+            raise ValueError(f"directory patch for {rel}: intro not found")
+        text = text.replace(intro, "Without connected `moodle` tools and without a browser tool, use Moodle's own exports.")
+        return _cut(text, "## Installing the server", None, rel).rstrip() + "\n"
+    if rel == "skills/moodle-sync/SKILL.md":
+        if SETUP_STEP not in text:
+            raise ValueError(f"directory patch for {rel}: setup step not found")
+        text = text.replace(SETUP_STEP, "   student's own signed-in browser (`references/via-browser.md`, read-only, no token); else Moodle's exports")
+        text = text.replace("connected server, browser, server setup, exports", "connected tools, browser, exports")
+        text = text.replace("; plus how to install the server", "")
+        return _cut(text, "- `scripts/setup_check.py`", "\n- ", rel).replace("\n\n- `references/connect.md`", "\n- `references/connect.md`")
+    if rel == "README.md":
+        text = _cut(text, "**Codex, Cursor, GitHub Copilot", "## Use it on the web", rel)
+        text = text.replace("## Use it on the web", "**Other agents (Codex, Cursor, Copilot, Gemini CLI) and the Moodle server:** "
+                            "see the [GitHub README](https://github.com/Noam-Marom/academic-students#install).\n\n"
+                            "## Use it on the web", 1)
+        text = text.replace("**Claude** — the full plugin (skills + Moodle server):", "**Claude:**", 1)
+        return _cut(text, "- **Installing the Moodle server:**", "- **", rel)
+    return text
+
+
 IMAGE = {".png", ".gif", ".jpg", ".jpeg", ".svg", ".webp"}
 NOTE = (f"> **Plugin directory build.** This copy is built for Anthropic's plugin directory and leaves out the "
         f"Python scripts and the local Moodle MCP server. For the full version, install from GitHub: [{REPO.removeprefix('https://')}]({REPO}).\n\n")
@@ -105,6 +168,11 @@ def build(root: Path, out: Path) -> dict:
         dst = out / RENAME.get(rel, rel)
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(root / rel, dst)
+        if rel.endswith(".md"):
+            src = dst.read_text(encoding="utf-8")
+            patched = _patch(rel, src)
+            if patched != src:
+                dst.write_text(patched, encoding="utf-8")
     for skill in out.glob("skills/*/SKILL.md"):
         _, fm, body = skill.read_text(encoding="utf-8").split("---", 2)
         at = body.find("\n## ")

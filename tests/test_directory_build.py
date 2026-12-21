@@ -30,7 +30,7 @@ def _files(out):
 
 def test_ships_every_skill_with_the_manifest_readme_and_license(built):
     assert (built / ".claude-plugin/plugin.json").is_file()
-    for name in ["README.md", "LICENSE.txt", "CHANGELOG.md"]:
+    for name in ["README.md", "LICENSE.txt"]:
         assert (built / name).is_file(), name
     assert sorted(p.parent.name for p in built.glob("skills/*/SKILL.md")) == SKILLS
 
@@ -146,3 +146,31 @@ def test_discipline_packs_ship_once_and_the_other_skills_point_to_them(built):
         body = (built / f"skills/{skill}/SKILL.md").read_text(encoding="utf-8")
         note = body.split("## Directory edition")[1].split("\n## ")[0]
         assert f"../{PACK_HOME}/references/disciplines/" in note, skill
+
+
+INSTALLS = re.compile(r"uv run|install uv|pip install uv|astral\.sh|setup_check|moodle-mcp login|claude mcp add|"
+                      r"gemini extensions install|npx skills|servers/moodle-mcp|Installing the (Moodle )?server", re.I)
+
+
+def test_no_text_installs_or_starts_an_undeclared_server(built):
+    """v0.4.1 was refused: 'Plugin text adds a server the plugin does not declare'. The directory edition may use
+    `moodle` tools that are already connected, and otherwise reads Moodle in the student's browser."""
+    hits = [f"{p.relative_to(built)}: {m.group(0)}" for p in _files(built) if p.suffix == ".md"
+            for m in INSTALLS.finditer(p.read_text(encoding="utf-8"))]
+    assert hits == []
+    connect = (built / "skills/moodle-sync/references/connect.md").read_text(encoding="utf-8")
+    assert "moodle_status" in connect and "via-browser.md" in connect and "without-mcp.md" in connect
+    readme = (built / "README.md").read_text(encoding="utf-8")
+    assert "/plugin marketplace add Noam-Marom/academic-students" in readme
+    assert "github.com/Noam-Marom/academic-students#install" in readme
+
+
+def test_directory_moodle_skill_names_no_setup(built):
+    body = (built / "skills/moodle-sync/SKILL.md").read_text(encoding="utf-8")
+    assert "install" not in body.lower().replace("nothing to install", "")
+
+
+def test_directory_moodle_references_name_no_setup(built):
+    for ref in (built / "skills/moodle-sync/references").glob("*.md"):
+        low = ref.read_text(encoding="utf-8").lower()
+        assert "installs it" not in low and "install the server" not in low, ref.name

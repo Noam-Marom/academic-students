@@ -4,6 +4,15 @@ All notable changes to this plugin are recorded here. Format: [Keep a Changelog]
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-21
+
+### Fixed
+- Plugin-directory build: no text installs or starts the Moodle server, which the directory accepts only from
+  Verified organizations (v0.4.1 was refused: "Plugin text adds a server the plugin does not declare"). In that
+  edition `moodle-sync` uses `moodle` tools that are already connected, then the student's own browser, then
+  Moodle's exports; the README points to GitHub for other agents and the server. The GitHub install is unchanged.
+- README: claude.ai's Plugins page path (it replaced Customize).
+
 ## [0.4.1] - 2026-12-21
 
 ### Fixed
