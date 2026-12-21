@@ -7,7 +7,7 @@ Author–date. Social sciences, education, psychology, nursing, business.
 - Parenthetical: (Smith, 2020), (Smith & Lee, 2020), (Smith et al., 2019) for three or more authors; page for quotes: (Smith, 2020, p. 14).
 - Narrative: Smith (2020) argues…; Hebrew: (כהן, 2020), (כהן ולוי, 2019), (כהן ושות', 2018), לפי כהן (2020).
 - Same author, same year: 2020a, 2020b, ordered by title.
-- Reference list: alphabetical by first author; hanging indent; DOI as https://doi.org/…; Latin-alphabet entries first, then Hebrew entries in Hebrew alphabetical order (the common Israeli convention; `format_refs.py --mixed` interleaves).
+- Reference list: alphabetical by first author; hanging indent; DOI as https://doi.org/…; Latin-alphabet entries first, then Hebrew entries in Hebrew alphabetical order (the common Israeli convention; the `format_refs` check interleaves).
 
 ## Examples
 
@@ -20,5 +20,5 @@ Author–date. Social sciences, education, psychology, nursing, business.
 
 ## Checks
 
-- Every in-text citation ⇄ list entry: `scripts/check_citations.py`.
+- Every in-text citation ⇄ list entry: the `check_citations` check.
 - Entries with fields from the student's own source only; an entry that cannot be resolved (DOI, catalogue, database) is kept and marked `[unverified]`, never completed from memory.

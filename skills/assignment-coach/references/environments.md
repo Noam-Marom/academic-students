@@ -8,7 +8,7 @@ The discipline pack's "Tools and environments" section is more specific; it wins
 | Task kind | Usually assumed | Free / browser alternative | When the course mandates a tool |
 |---|---|---|---|
 | Typesetting proofs, reports, theses | LaTeX (TeX Live, TeXstudio) | Overleaf (browser; Hebrew via XeLaTeX + polyglossia), Typst web app | Use it: graders open the course's template; export PDF from whatever you write in |
-| Word processing, Hebrew RTL documents | Microsoft Word | LibreOffice Writer, Google Docs (RTL paragraphs supported) | Submit DOCX from Word if asked; `scripts/render_solution.py` makes a DOCX with correct `w:bidi` |
+| Word processing, Hebrew RTL documents | Microsoft Word | LibreOffice Writer, Google Docs (RTL paragraphs supported) | Submit DOCX from Word if asked; the `render_solution` check makes a DOCX with correct `w:bidi` |
 | Handwritten work to submit | Scanner | Microsoft Lens, Adobe Scan, Google Drive scan (phone, free) | Follow page order/number rules; one PDF, not photos |
 | Python / data science notebooks | Jupyter in Anaconda | Google Colab (browser, GPU), Kaggle notebooks, JupyterLite | Match the course's Python version and library pins; Colab ≠ course grader's environment — test locally if you can |
 | C / C++ / systems programming | gcc/clang on Linux, Makefiles | Replit, GitHub Codespaces (free tier), WSL on Windows | Compile with the exact flags the course grades with (`-std=c11 -Wall -Werror`…); Replit's gcc differs — verify on the course server |

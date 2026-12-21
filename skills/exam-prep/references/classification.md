@@ -1,6 +1,6 @@
 # Classifying past-exam questions
 
-Every question of every past exam becomes one object in `bank.json` (`scripts/question_bank.py`). The
+Every question of every past exam becomes one object in `bank.json` (the `question_bank` check). The
 classification is what makes the topic map honest: if two graders would tag the same question differently, the
 frequency table is noise. This file gives the anchors so the tags are consistent across exams and across sessions.
 
@@ -86,7 +86,7 @@ If you cannot tell, use 3 and move on — difficulty matters least of the five t
 
 ## Recurrence and duplicates
 
-`question_bank.py add` refuses an exact duplicate after normalisation (nikud, numbering, whitespace, punctuation
+the `question_bank` check refuses an exact duplicate after normalisation (nikud, numbering, whitespace, punctuation
 removed). That refusal **is** information: a question that appears in 2023 and 2024 verbatim is a strong
 recurring pattern — record it in the topic map as "recurring verbatim: Q3 (2023), Q2 (2024)".
 

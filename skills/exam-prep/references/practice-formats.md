@@ -19,9 +19,9 @@ Never reproduce a bank question verbatim or near-verbatim as a "practice" questi
 those: that is what the past exams are for. The one case for reusing a bank question is explicitly labelled
 re-doing a past exam under conditions (see mock exam below), and then it is presented as the original.
 
-Mechanical check before sending: normalise your practice question the same way `scripts/question_bank.py`
+Mechanical check before sending: normalise your practice question the same way the `question_bank` check
 normalises (nikud, numbering, punctuation, whitespace) and make sure it is not already in `bank.json`
-(`question_bank.py add` on a copy of the bank returns exit 1 if it is). Also eyeball that no sentence longer than
+(the `question_bank` check on a copy of the bank returns exit 1 if it is). Also eyeball that no sentence longer than
 eight words is copied from a bank question.
 
 ## 2. Solutions
@@ -54,7 +54,7 @@ Then the full solution. The same ladder `assignment-coach` uses, so the student 
 
 ## 4. Flashcards (Anki)
 
-Cards go to `scripts/anki_export.py` as `[{"front", "back", "tags"}]`.
+Cards go to the `anki_export` check as `[{"front", "back", "tags"}]`.
 
 - One fact or one skill per card. "Define a semaphore" is a card; "Explain synchronisation" is not.
 - Front: a question or a cue, not a heading. Back: the answer in ≤ 3 lines, plus the one detail that is usually
@@ -70,15 +70,15 @@ Cards go to `scripts/anki_export.py` as `[{"front", "back", "tags"}]`.
 
 ## 5. Mock exam under course conditions
 
-`scripts/mock_exam.py` samples the questions; this section is about how to present them.
+the `mock_exam` check samples the questions; this section is about how to present them.
 
-- **Weights** come from the topic map: use the points share per topic (`stats --json` → `points` ÷ total), not
+- **Weights** come from the topic map: use the points share per topic (`stats the json option` → `points` ÷ total), not
   raw counts, so a 30-point recurring question weighs more than three 5-point definitions.
 - **Length and time** match the real exam when known (number of questions, total points, minutes, allowed
   materials — "דף נוסחאות בעמוד אחד", "closed book", "calculator allowed"). Unknown → ask it as one of the two
   profile questions, or default to the most recent past exam's shape and say so.
 - **Header** on the mock: course, "מבחן דמה / mock exam", time allowed, materials allowed, points per question,
-  the seed (so the same mock can be regenerated: `--seed N`).
+  the seed (so the same mock can be regenerated: the seed option).
 - **Questions** can be bank questions (a real past exam re-done under conditions) **or** new practice
   questions. Say which: a mock built from bank questions is labelled "from the exams of 2022–2024"; a mock of
   new questions is labelled "new questions in the style of 2022–2024".
@@ -91,4 +91,4 @@ Cards go to `scripts/anki_export.py` as `[{"front", "back", "tags"}]`.
 
 Practice questions and solutions are in the course's teaching language (`COURSE.md: language`), the exam's
 language when the two differ. Hebrew output starts every line with a Hebrew word and is checked with
-`rtl-writing/scripts/check_rtl.py` before it is sent (see SKILL.md, "Verify before sending").
+the `check_rtl` check before it is sent (see SKILL.md, "Verify before sending").

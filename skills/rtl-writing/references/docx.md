@@ -57,4 +57,4 @@ paragraph inherits it, then override only English-only paragraphs (code, referen
 2. `w:rtl` on Hebrew runs; none on English runs.
 3. Complex-script font set (`w:rFonts w:cs`), e.g. David, Arial, Noto Sans Hebrew.
 4. Tables with `w:bidiVisual`.
-5. Run `scripts/check_docx_rtl.py file.docx` — it must report 0 paragraphs without RTL.
+5. Run the `check_docx_rtl` check — it must report 0 paragraphs without RTL.

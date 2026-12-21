@@ -23,7 +23,7 @@ on the plugin's side. It does not decide whether the student may have the record
 
 ## What the skill always does
 
-- Runs `faster-whisper` on the student's machine only (`scripts/transcribe.py`); if it is not installed, the
+- Runs `faster-whisper` on the student's machine only (the `transcribe` check); if it is not installed, the
   student exports a transcript (Zoom, YouTube, Panopto, Teams) and the skill converts the `.vtt`/`.srt` locally.
 - Never sends audio to any service. The transcript, like any file the assistant reads, is processed by your AI provider.
 - Keeps transcripts and summaries in the course folder or the scratch directory; never deletes the recording.

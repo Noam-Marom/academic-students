@@ -1,6 +1,6 @@
 # Arabic, Persian and Urdu
 
-The bidi rules in `chat-markdown.md` are the same for every right-to-left script, and `scripts/check_rtl.py`
+The bidi rules in `chat-markdown.md` are the same for every right-to-left script, and the `check_rtl` check
 checks Arabic-script text exactly as it checks Hebrew. What changes is the vocabulary, the fonts and a few
 script-specific details.
 
@@ -8,7 +8,7 @@ script-specific details.
 
 | Use | Arabic | Persian | Urdu |
 |---|---|---|---|
-| the command | الأمر `ls -la` | دستور `ls -la` | کمانڈ `ls -la` |
+| the command | الأمر `fork()` | دستور `fork()` | کمانڈ `fork()` |
 | the function | الدالة `malloc` | تابع `malloc` | فنکشن `malloc` |
 | the file | الملف `main.c` | فایل `main.c` | فائل `main.c` |
 | the language | لغة Python | زبان Python | زبان Python |
@@ -16,7 +16,7 @@ script-specific details.
 | the model | النموذج Transformer | مدل Transformer | ماڈل Transformer |
 | note | ملاحظة: | نکته: | نوٹ: |
 
-The checker's `--fix` suggestions are Hebrew; for these languages use the table above instead.
+The checker's the fix option suggestions are Hebrew; for these languages use the table above instead.
 
 ## Script details
 
@@ -30,7 +30,7 @@ The checker's `--fix` suggestions are Hebrew; for these languages use the table 
 
 - **Word:** the same `w:bidi` / `w:rtl` settings as `docx.md`; set the complex-script font (`w:cs`) to a font
   with Arabic glyphs, e.g. Noto Naskh Arabic, Amiri, Vazirmatn (Persian) or Noto Nastaliq Urdu.
-  `scripts/check_docx_rtl.py` checks Arabic-script paragraphs too.
+  the `check_docx_rtl` check checks Arabic-script paragraphs too.
 - **LaTeX:** XeLaTeX or LuaLaTeX with polyglossia: `\setmainlanguage{arabic}` (or `persian`, `urdu`) and
   `\setotherlanguage{english}`, `\newfontfamily\arabicfont[Script=Arabic]{Amiri}`. For Persian, the
   `xepersian` package is the common alternative. English terms go in `\textenglish{…}` as in `latex.md`.

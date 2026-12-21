@@ -51,7 +51,7 @@ the student could send.
 
 ## 3. Alignment, when there are slides and a transcript
 
-Use `aligned.json` (from `scripts/align.py`): for each slide, the transcript segments spoken over it. Summarise
+Use `aligned.json` (from the `align` check): for each slide, the transcript segments spoken over it. Summarise
 slide by slide internally, then merge into the five sections. Slides with no speech ("skipped in class") get one
 line at the end: "slides 7–9 were not discussed in the lecture".
 

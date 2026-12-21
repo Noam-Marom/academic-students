@@ -38,12 +38,12 @@ order, from a fresh read of the work, without scrolling back to Pass A's scores.
 evidence. In `strict` mode, or when the student asks for it, use a separate subagent that receives only the
 contract and the work, never Pass A (slower, more independent).
 
-**Reconcile.** `scripts/score_rubric.py` flags a criterion when the passes differ by more than 15% of its
+**Reconcile.** the `score_rubric` check flags a criterion when the passes differ by more than 15% of its
 maximum (exit 1). For each flag: put the two pieces of evidence side by side, decide which reading of the
 work and the requirement is right, replace the outlier with the reconciled score, and run the script again.
 Report the final range from the passes that remain.
 
-The scores, piped to `scripts/score_rubric.py -` on stdin (or saved as `scores.json` in the scratch directory):
+The scores, piped to the `score_rubric` check on stdin (or saved as `scores.json` in the scratch directory):
 
 ```json
 {"criteria": [{"id": "Q1", "name": "Q1 proof", "max": 30, "passes": [24, 26]}],

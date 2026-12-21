@@ -20,5 +20,5 @@ The Israeli uniform citation rules used in law faculties; footnotes, full citati
 
 ## Checks
 
-- Every in-text citation ⇄ list entry: `scripts/check_citations.py`.
+- Every in-text citation ⇄ list entry: the `check_citations` check.
 - Entries with fields from the student's own source only; an entry that cannot be resolved (DOI, catalogue, database) is kept and marked `[unverified]`, never completed from memory.

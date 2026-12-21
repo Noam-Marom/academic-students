@@ -40,7 +40,7 @@
 | Networks | Wireshark, netcat, Mininet | Packet Tracer (free with a Cisco account) |
 | Version control | Git + GitHub/GitLab, branches per feature | GitHub web editor for small fixes |
 | Diagrams | draw.io, PlantUML, Mermaid | Mermaid in GitHub Markdown |
-| Typesetting | LaTeX (Overleaf) for dry exercises | Markdown + pandoc; Typst |
+| Typesetting | LaTeX (Overleaf) for dry exercises | Markdown + a document converter; Typst |
 | Automata, logic | JFLAP | Automaton Simulator (web) |
 
 ## What graders look for

@@ -1,6 +1,6 @@
 # Hebrew with English in chat and Markdown — the rules
 
-These are the rules the skill applies to every reply and every Markdown file. `scripts/check_rtl.py` checks them mechanically; `--fix` proposes an opener for each failing line.
+These are the rules the skill applies to every reply and every Markdown file. the `check_rtl` check checks them mechanically; the fix option proposes an opener for each failing line.
 
 ## Why lines break
 
@@ -74,12 +74,12 @@ reader sees, and is it Hebrew?**
 | Bold term-of-art label in a list | `- **Train (10):** …` | `- **סט ה-Train (10 אתגרים):** …` |
 | Bold label | `**Note:** …` / `**Redis:** …` | `**הערה:** …` / `**השירות Redis:** …` |
 | List of tools/functions | `- pthread_create – …` | `- הפונקציה pthread_create – …` |
-| List item starting with code | ``- `ls -la` מציג…`` | ``- הפקודה `ls -la` מציגה…`` |
+| List item starting with code | ``- `fork()` מציג…`` | ``- הפקודה `fork()` מציגה…`` |
 | Table first column / header | `\| Command \| What it does \|` | `\| הפקודה \| מה היא עושה \|` |
 | Line after a code block | `Output: …` | `הפלט: …` |
 | Number or step at line start | `2 threads run…` | `שני חוטים רצים…` |
 | Path / URL / version at line start | `~/.bashrc is…` | `הקובץ `~/.bashrc` הוא…` |
-| Short follow-up reply | `Yes, use `--force`.` | `כן, צריך להשתמש בדגל `--force`.` |
+| Short follow-up reply | `Yes, use the force option.` | `כן, צריך להשתמש בדגל the force option.` |
 | Status line between tool calls | `Running tests…` | `מריץ את הבדיקות…` |
 | First paragraph after a heading, opening with a name | `Marvel היא חברת קומיקס…` | `החברה Marvel היא חברת קומיקס…` |
 | English name followed by a number in parentheses | `נפתחת ב-*Iron Man* (2008)` | `נפתחת בסרט *Iron Man* משנת 2008` |

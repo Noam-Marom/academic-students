@@ -50,16 +50,16 @@ If the user reports a line that rendered wrong, fix it; the full rule set (below
 ## Files you write
 
 Files are checked mechanically, on the file itself (nothing to retype):
-- Markdown: `python3 scripts/check_rtl.py FILE --fix` → fix until `0 errors` (stdin works: `-`).
-- Word: set `w:bidi` / `w:rtl` (`references/docx.md`); `python3 scripts/check_docx_rtl.py FILE` → 0 paragraphs without RTL.
+- Markdown: the `check_rtl` check → fix until `0 errors` (stdin works: `-`).
+- Word: set `w:bidi` / `w:rtl` (`references/docx.md`); the `check_docx_rtl` check → 0 paragraphs without RTL.
 - LaTeX: `references/latex.md` (polyglossia, XeLaTeX). PowerPoint: `references/pptx.md` (`rtl="1"`).
 - Course terminology for a document: `references/glossary/<family>.md` (first mention: Hebrew term with the
   English in parentheses); a `COURSE.md` may override terms.
 
 ## Files in this skill
 
-- `scripts/check_rtl.py` — checks Markdown/chat text for every RTL script; `--fix` suggests openers; `--json`.
-- `scripts/check_docx_rtl.py` — Hebrew/Arabic paragraphs in a `.docx` that lack `w:bidi`.
+- the `check_rtl` check — checks Markdown/chat text for every RTL script; the fix option suggests openers; the json option.
+- the `check_docx_rtl` check — Hebrew/Arabic paragraphs in a `.docx` that lack `w:bidi`.
 - `references/chat-markdown.md` — the full rule set with every edge case (tables, links, lists, mixed quotes).
 - `references/docx.md`, `references/latex.md`, `references/pptx.md`, `references/arabic-persian-urdu.md`, `references/glossary/`.
 

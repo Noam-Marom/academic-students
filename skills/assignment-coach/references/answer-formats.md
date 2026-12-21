@@ -38,7 +38,7 @@ F = m·a = 2.0 kg × 3.0 m/s² = 6.0 kg·m/s²
 Check: a few newtons for a 2 kg mass at ~⅓ g — plausible.
 ```
 
-Run `scripts/check_units.py` on the final-answer lines; bare numbers are the most common lost point.
+Run the `check_units` check on the final-answer lines; bare numbers are the most common lost point.
 In Hebrew: `**תשובה סופית:** F = 6.0 ניוטון`.
 
 ## `code`

@@ -1,6 +1,6 @@
 # Planning rules
 
-How `scripts/plan_week.py` decides, and what the skill adds around it. The script is deterministic; the
+How the `plan_week` check decides, and what the skill adds around it. The script is deterministic; the
 judgement (estimates, availability, what to tell the student) is here.
 
 ## 1. Inputs, and where each comes from
@@ -44,7 +44,7 @@ Moodle is usually right about the submission box; the syllabus is right about in
 
 - A table per day: date · time · task · course (Hebrew-first cells when the reply is Hebrew).
 - The overflow list, if any, with the hours and the suggestion.
-- The `.ics` file path (`scripts/export_ics.py`), with one line on importing it (Google Calendar → Settings →
+- The `.ics` file path (the `export_ics` check), with one line on importing it (Google Calendar → Settings →
   Import; Outlook/Apple: open the file).
 - Google Calendar events directly, only via the Google Calendar connector, only after the student said yes to
   the exact list of events shown — never as a side effect of planning.

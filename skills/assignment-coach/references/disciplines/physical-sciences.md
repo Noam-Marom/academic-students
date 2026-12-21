@@ -36,7 +36,7 @@
 | Molecules and mechanisms | ChemDraw (licence) | MarvinSketch (free academic), ChemSketch, Avogadro |
 | Spectra | MestReNova (licence) | nmrium.org (browser), SpectraBase |
 | Lab notebooks | Paper notebook (often mandatory), eLabFTW | Benchling (free tier) |
-| Typesetting | LaTeX (Overleaf) with `siunitx`, `physics` packages | Typst; Markdown + pandoc |
+| Typesetting | LaTeX (Overleaf) with `siunitx`, `physics` packages | Typst; Markdown + a document converter |
 | Astronomy | Astropy, DS9 | Stellarium (free), astropy in Colab |
 | Geoscience | ArcGIS (licence), Petrel | QGIS, Generic Mapping Tools |
 | Units and constants | `pint`, `scipy.constants` | NIST CODATA site |

@@ -39,7 +39,7 @@
 | Structural analysis | SAP2000, ETABS (licence) | OpenSees, Frame3DD, Ftool (free) |
 | PCB | Altium (licence), KiCad | KiCad, EasyEDA (browser) |
 | Embedded | STM32CubeIDE, Arduino IDE, PlatformIO | Wokwi (browser simulator), Tinkercad Circuits |
-| Reports | LaTeX (Overleaf), Word with equation editor | Markdown + pandoc |
+| Reports | LaTeX (Overleaf), Word with equation editor | Markdown + a document converter |
 | Unit checking | — | `pint` (Python), WolframAlpha |
 
 ## What graders look for

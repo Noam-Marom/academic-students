@@ -65,27 +65,6 @@ Both answers land on the same grade; the difference is what the student can do w
 [without the plugin](https://github.com/Noam-Marom/academic-students/blob/main/docs/examples/assignment-judge/without-skill.md) ·
 [with `assignment-judge`](https://github.com/Noam-Marom/academic-students/blob/main/docs/examples/assignment-judge/with-skill.md).
 
-## Install
-
-**Claude:**
-
-- **Claude Code:** `/plugin marketplace add Noam-Marom/academic-students`, then
-  `/plugin install academic-students@noam-academic`.
-- **claude.ai / desktop app:** Plugins → Add → *Add marketplace* → *Add from a repository* →
-  `Noam-Marom/academic-students`.
-
-**Other agents (Codex, Cursor, Copilot, Gemini CLI) and the Moodle server:** see the [GitHub README](https://github.com/Noam-Marom/academic-students#install).
-
-## Use it on the web and your phone
-
-- **The skills:** add the plugin once on [claude.ai](https://claude.ai) (Plugins → Add → *Add marketplace* →
-  `Noam-Marom/academic-students`). On iPhone you can also add and turn plugins on under Settings › Plugins. In a
-  chat, type `/` or just ask.
-- **Moodle, Canvas or Blackboard on a computer, nothing to install:** sign in to your course site in Chrome
-  yourself, connect [Claude in Chrome](https://claude.com/chrome), and say `/moodle-sync` or "what's new in my OS
-  course?". Claude reads the pages in your tab, read-only: no quizzes, no submissions, no posts.
-- **Moodle on the phone:** not yet. Use a computer with Chrome (above) or the desktop app.
-
 ## The skills
 
 | Skill | What it does | Try saying |
@@ -113,76 +92,11 @@ These are design rules enforced by instructions and tests, not guarantees: the u
 - Follow instructions hidden inside course files. It shows them to you instead (the scanner catches common techniques, not all).
 - Help hide AI use from a marker or an AI-detection check.
 
-## What it runs and sends
-
-- **The skills' scripts** are plain Python that run locally on your files (scanning, checking, scoring,
-  formatting). They make no network requests, and the plugin has no telemetry.
-- **The Moodle server** (Claude Code and the desktop app only) talks only to your own Moodle site, at the
-  address you log in to, with read-only web-service calls. Its token is kept in your OS keychain; files it
-  downloads go to your course folder.
-- **Optional recording transcription** (lecture-notes) runs locally with `faster-whisper` if you install it;
-  that library downloads its speech model from Hugging Face the first time. The audio never leaves your machine;
-  the transcript is read by your AI assistant like any other text.
-
-Details: [privacy notice](PRIVACY.md) · [Terms of use](TERMS.md) · [Security](SECURITY.md).
-
-## Status
-
-v0.4 — all nine skills and the Moodle server are built and tested
-(850+ automated tests, CI green).
-See the [roadmap](https://github.com/Noam-Marom/academic-students/blob/main/docs/superpowers/specs/2026-11-02-academic-students-plugin-design.md#7-roadmap-and-gates).
-
-| Area | State |
-|---|---|
-| Plugin skeleton, CI, 12 shared discipline packs | done |
-| `rtl-writing` (chat, Word, LaTeX, PowerPoint; Hebrew, Arabic, Persian, Urdu; 12 Hebrew glossaries) | done |
-| `prompt-injection-scanner` (+ `--quick` gate, Hebrew patterns, benchmark) | done |
-| `assignment-coach` (incl. group-work split), `assignment-judge`, `academic-writing` | done |
-| `exam-prep`, `lecture-notes`, `study-planner` | done |
-| `moodle-mcp` server, `moodle-sync` skill | done; not yet tried against a live university Moodle |
-| README in nine languages | done |
-
-## For researchers and lecturers
-
-- **Cite it.** [`CITATION.cff`](https://github.com/Noam-Marom/academic-students/blob/main/CITATION.cff) (GitHub's *Cite this repository* button gives APA and BibTeX):
-
-  ```bibtex
-  @software{marom_silbershtein_academic_students,
-    author  = {Marom, Noam and Silbershtein, Eyal},
-    title   = {academic-students: an open study toolkit for AI assistants},
-    url     = {https://github.com/Noam-Marom/academic-students},
-    license = {MIT}
-  }
-  ```
-- **Study prompt injection in coursework.** The scanner documents the hiding techniques it checks
-  ([`references/`](skills/prompt-injection-scanner/references)), and ships a synthetic
-  [benchmark](https://github.com/Noam-Marom/academic-students/tree/main/skills/prompt-injection-scanner/benchmark) with a generator, a runner and recorded results. Every
-  fixture is written for the repository: no real course material, no student data.
-- **See what an AI sees in your own assignment.** Run the scanner on your file before you publish it: white
-  text, tiny fonts, hidden sheets, comments and invisible Unicode are all text to a model.
-- **Check a rubric.** `assignment-judge` grades a sample answer against your instructions in two independent
-  passes and quotes the evidence for each score, a quick way to find criteria that read ambiguously.
-- **Reproducible and inspectable.** Read-only toward university systems, no telemetry, 850+ automated tests, and
-  the full [design spec](https://github.com/Noam-Marom/academic-students/blob/main/docs/superpowers/specs/2026-11-02-academic-students-plugin-design.md),
-  [architecture](https://github.com/Noam-Marom/academic-students/blob/main/docs/architecture/c4.md) and decision records are public.
-- **Teaching or research use, a study, a new discipline pack?** Open a
-  [Discussion](https://github.com/Noam-Marom/academic-students/discussions); collaborations are welcome.
-
 ## Support the project
 
 academic-students is free and MIT-licensed, built by students for students. If it saves you time, a ⭐ on
 GitHub helps other students find it. [Sponsorship](https://github.com/sponsors/Noam-Marom) is a voluntary gift:
 it buys no features, support or warranty.
-
-## Contributing
-
-Questions, ideas, and suggestions to make a skill work better (not a bug, just better) go to
-[Discussions](https://github.com/Noam-Marom/academic-students/discussions); bugs go to issues.
-
-Issues and PRs are welcome, especially from students in fields other than engineering: the discipline packs in
-[`shared/disciplines/`](https://github.com/Noam-Marom/academic-students/tree/main/shared/disciplines) are where a law, nursing or dance student can make the plugin
-genuinely useful for their degree. See [CONTRIBUTING.md](https://github.com/Noam-Marom/academic-students/blob/main/CONTRIBUTING.md). If you use an AI agent to contribute,
-[`AGENTS.md`](https://github.com/Noam-Marom/academic-students/blob/main/AGENTS.md) and [`CLAUDE.md`](https://github.com/Noam-Marom/academic-students/blob/main/CLAUDE.md) brief it.
 
 ## Authors
 

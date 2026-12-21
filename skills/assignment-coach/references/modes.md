@@ -44,7 +44,7 @@ plan.
    pack's sense of what is hard; ask the student only when a part is opaque). Re-run `validate_map.py`.
 2. **Ask what is still open, at most once:** how many people (if not said), and whether the group wants to
    work side by side or hand over in turns. No preference → `auto`.
-3. **Run** `python3 scripts/split_work.py assignment-map.json --people N --mode auto|parallel|serial --json`.
+3. **Run** the `split_work` check.
    - `parallel` — independent parts go to different members at once; a part never starts before the parts
      it `depends_on`. Right for problem sets and multi-component projects.
    - `serial` — a relay: the parts in dependency order cut into N contiguous stages of about equal hours
@@ -110,7 +110,7 @@ Protocol: **locate → explain → let them fix**.
    teaches less and is less trusted.
 
 Before any verdict on a numeric or code answer, verify it yourself in code (recompute, run tests, run
-`scripts/check_units.py` on their final-answer lines). A wrong "this is wrong" is the worst outcome of
+the `check_units` check on their final-answer lines). A wrong "this is wrong" is the worst outcome of
 this mode.
 
 Rubric score, when a rubric exists (from the assignment, the course profile, or the pack):
@@ -137,11 +137,11 @@ Protocol: **verify → format → "what you need to understand"**.
 
 1. **Verify before anything leaves.** Numbers recomputed in code (not in prose); code executed with
    tests, including the edge cases the assignment names; units on every final answer
-   (`scripts/check_units.py --expect <unit>`); every cited source confirmed to exist or marked
+   (the `check_units` check); every cited source confirmed to exist or marked
    `[unverified]`; the result compared with the question actually asked (exact vs. decimal, which
    variable, which case). A solution that fails any of these is not sent; it is fixed first.
 2. **Format** per `references/answer-formats.md` for the question type and the pack's answer conventions,
-   in the submission language, in the required deliverable format (`scripts/render_solution.py` for
+   in the submission language, in the required deliverable format (the `render_solution` check for
    DOCX/PDF). Show the work the course requires; show no more scaffolding than a strong student would.
 3. **"What you need to understand to explain this"** — a closing section, always present: the three to
    five ideas the solution rests on, each in one sentence, and the one question a lecturer would ask to

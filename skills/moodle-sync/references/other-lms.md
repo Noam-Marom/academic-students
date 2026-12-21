@@ -27,7 +27,7 @@ exports. Never start or answer a quiz, never submit, never post.
 ## Then, as with Moodle
 
 1. Put the files in a course folder (the layout in `folder-layout.md`; past exams under `exams/past/`).
-2. Run `prompt-injection-scanner` (`--quick`, then the full scan for anything ≥ HIGH) before reading any file
+2. Run `prompt-injection-scanner` (the quick option, then the full scan for anything ≥ HIGH) before reading any file
    or saved page.
 3. Write `deadlines.json` in the shape of SKILL.md step 7 with `"source": "canvas"` or `"blackboard"`.
 4. Report what is new and hand off as in SKILL.md steps 6 and 8.
