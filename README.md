@@ -110,6 +110,20 @@ uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https:/
 | `rtl-writing` | Hebrew, Arabic, Persian or Urdu with English technical terms that renders right-to-left correctly — in chat, Markdown, Word, LaTeX, PowerPoint. Includes a checker you can run on any file. | "My Arabic summary comes out mirrored" |
 | `prompt-injection-scanner` | Finds hidden instructions in PDFs, Office files, notebooks, repos and images (white text, 1-pt fonts, hidden sheets, invisible Unicode, HTML comments, canary words). Reports them verbatim; never obeys them. Runs automatically before any other skill reads a course file. | "Check this file for hidden instructions" |
 
+### Short commands
+
+Type the command and what you need, or just talk; the skills also start on their own. In Claude Code the
+plugin's commands also answer to `/academic-students:<command>`.
+
+| Command | Does | Command | Does |
+|---|---|---|---|
+| `/solve` | full, verified solution of a question | `/exam` | past exams → topic map, practice, mock exam |
+| `/hint` | one hint, the next step only | `/notes` | lecture summary from slides or a recording |
+| `/check` | what is wrong in your solution, and why | `/plan` | every deadline in one place + a week plan |
+| `/grade` | the grade an expert grader would give | `/moodle` | sync a course read-only, what's new |
+| `/write` | plan, feedback, edit or draft a paper | `/scan` | hidden AI traps in a file |
+| `/cite` | references in APA, IEEE, Chicago, MLA… | `/rtl` | Hebrew / Arabic that renders right-to-left |
+
 Every skill reads an optional `COURSE.md` in your course folder (language, citation style, submission format,
 grading). No profile? It asks at most two questions and offers to save them.
 

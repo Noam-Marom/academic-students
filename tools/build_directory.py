@@ -59,6 +59,8 @@ def _wanted(rel: str) -> bool:
     parts = rel.split("/")
     if rel in KEEP_TOP or rel in KEEP_MANIFEST:
         return True
+    if parts[0] == "commands" and len(parts) == 2:
+        return Path(rel).suffix.lower() == ".md"
     if parts[0] != "skills" or SKIP_PARTS & set(parts[:-1]):
         return False
     return Path(rel).suffix.lower() in ALLOWED
