@@ -4,6 +4,13 @@ All notable changes to this plugin are recorded here. Format: [Keep a Changelog]
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-21
+
+### Fixed
+- The Moodle server crashed at start on Windows ("No time zone found with key Asia/Jerusalem"): Windows has no
+  system time-zone database. `tzdata` now ships with the server, and a missing zone falls back to the computer's
+  local time zone instead of stopping the server.
+
 ## [0.4.0] - 2026-12-21
 
 ### Added

@@ -16,7 +16,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable
 from urllib.parse import unquote, urlparse
-from zoneinfo import ZoneInfo
+from .tz import course_tz
 
 try:  # mcp 1.x
     from mcp.server.fastmcp import FastMCP
@@ -29,7 +29,7 @@ from .htmltext import html_to_markdown, html_to_text
 from .store import Store
 from .sync import run_sync
 
-TZ = ZoneInfo("Asia/Jerusalem")
+TZ = course_tz()
 HOW_TO_LOGIN = ("Run in a terminal: moodle-mcp login https://<your-moodle>  "
                 "(the password is typed there, never here)")
 SERVER_INSTRUCTIONS = (

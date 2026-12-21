@@ -53,4 +53,4 @@ def test_versions_agree_and_the_changelog_has_the_release():
     assert json.loads((ROOT / "gemini-extension.json").read_text())["version"] == version
     assert f"version: {version}" in (ROOT / "CITATION.cff").read_text()
     assert f"## [{version}]" in (ROOT / "CHANGELOG.md").read_text()
-    assert version == "0.4.0"
+    assert version == "0.4.1"

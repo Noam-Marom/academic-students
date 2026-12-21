@@ -20,13 +20,13 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime
 from pathlib import Path
 from typing import Any
-from zoneinfo import ZoneInfo
+from .tz import course_tz
 
 from .client import strip_token
 from .errors import AuthError, MoodleError, TransportError
 from .htmltext import html_to_markdown
 
-TZ = ZoneInfo("Asia/Jerusalem")
+TZ = course_tz()
 MANIFEST_REL = ".moodle-sync/manifest.json"
 # English words need word boundaries ("contest", "latest" and "examples" are not exams); Hebrew words do not,
 # because Hebrew glues prefixes to them ("במבחן", "המועד").
