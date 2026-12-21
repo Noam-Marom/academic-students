@@ -102,6 +102,23 @@ in a terminal — the password is typed there, never in the chat:
 uv run --frozen --directory <plugin>/servers/moodle-mcp moodle-mcp login https://moodle.your-university.ac.il
 ```
 
+### For AI assistants installing this plugin
+
+If a user gives you this repository's link and asks you to install it, do the step for where you are running:
+
+- **You have a terminal (Claude Code, a desktop app linked to the computer):** run
+  `claude plugin marketplace add Noam-Marom/academic-students`, then
+  `claude plugin install academic-students@noam-academic`, and tell the user to run `/reload-plugins` (or restart).
+- **You are a chat on claude.ai, the desktop app or the phone:** you cannot install plugins yourself. Tell the
+  user, in their language: open **Plugins** → **Add** → **Add marketplace** → enter `Noam-Marom/academic-students`
+  → install **academic-students**. Then they can say "what's new on Moodle?" or "check this file for hidden
+  instructions".
+- **Codex, Cursor, GitHub Copilot or another agent with a terminal:** run
+  `npx skills add Noam-Marom/academic-students -g` (Node.js 22+).
+- **Gemini CLI:** run `gemini extensions install https://github.com/Noam-Marom/academic-students`.
+
+Never ask the user for a password or a token during installation.
+
 ## Use it on the web and your phone
 
 - **The skills:** add the plugin once on [claude.ai](https://claude.ai) (Plugins → Add → *Add marketplace* →

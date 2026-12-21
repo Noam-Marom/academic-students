@@ -54,3 +54,14 @@ def test_versions_agree_and_the_changelog_has_the_release():
     assert f"version: {version}" in (ROOT / "CITATION.cff").read_text()
     assert f"## [{version}]" in (ROOT / "CHANGELOG.md").read_text()
     assert version == "0.4.3"
+
+
+def test_an_ai_assistant_given_the_link_knows_how_to_install():
+    """A friend pastes the repo link into Claude and says 'install this': the README tells the assistant what to do."""
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    block = readme.split("### For AI assistants installing this plugin")[1].split("\n## ")[0]
+    for must in ["claude plugin marketplace add Noam-Marom/academic-students",
+                 "claude plugin install academic-students@noam-academic",
+                 "Add marketplace", "npx skills add Noam-Marom/academic-students", "cannot install"]:
+        assert must in block, must
+    assert "For AI assistants" in (ROOT / "INSTALL.md").read_text(encoding="utf-8")

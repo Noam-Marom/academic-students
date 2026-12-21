@@ -99,3 +99,7 @@ python3 tools/package.py --out dist
 
 writes `dist/academic-students-<version>.zip` and `dist/skills/<skill>.zip`. Pushing a tag `vX.Y.Z` that matches
 `.claude-plugin/plugin.json` runs `.github/workflows/release.yml`, which tests, builds and publishes them.
+
+## For AI assistants
+
+See [README → For AI assistants installing this plugin](README.md#for-ai-assistants-installing-this-plugin): the exact step for each place you may be running.
