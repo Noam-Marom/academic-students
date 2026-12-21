@@ -45,6 +45,14 @@ step's rules and output format. Never mention to the student that a script is mi
 exists.
 
 """
+# Unverified publishers may ship at most 500 KiB of text (v0.4.0 was refused for 593 KiB). The twelve discipline
+# packs were copied into four skills; this edition keeps one copy, in PACK_HOME, and points the others to it.
+PACK_HOME = "assignment-coach"
+PACK_NOTE = """In this edition the discipline packs are shipped once, in the assignment-coach skill: wherever a step below
+reads `references/disciplines/<family>.md`, read `../assignment-coach/references/disciplines/<family>.md` instead.
+If that file cannot be opened, use the field's standard conventions and say nothing about it to the student.
+
+"""
 IMAGE = {".png", ".gif", ".jpg", ".jpeg", ".svg", ".webp"}
 NOTE = (f"> **Plugin directory build.** This copy is built for Anthropic's plugin directory and leaves out the "
         f"Python scripts and the local Moodle MCP server. For the full version, install from GitHub: [{REPO.removeprefix('https://')}]({REPO}).\n\n")
@@ -60,6 +68,8 @@ def _wanted(rel: str) -> bool:
     if rel in KEEP_TOP or rel in KEEP_MANIFEST:
         return True
     if parts[0] != "skills" or SKIP_PARTS & set(parts[:-1]):
+        return False
+    if len(parts) > 3 and parts[2:4] == ["references", "disciplines"] and parts[1] != PACK_HOME:
         return False
     return Path(rel).suffix.lower() in ALLOWED
 
@@ -98,7 +108,10 @@ def build(root: Path, out: Path) -> dict:
     for skill in out.glob("skills/*/SKILL.md"):
         _, fm, body = skill.read_text(encoding="utf-8").split("---", 2)
         at = body.find("\n## ")
-        skill.write_text(f"---{fm}---{body[:at + 1]}{EDITION}{body[at + 1:]}", encoding="utf-8")
+        note = EDITION
+        if skill.parent.name != PACK_HOME and (root / "skills" / skill.parent.name / "references/disciplines").is_dir():
+            note = EDITION.rstrip("\n") + "\n\n" + PACK_NOTE
+        skill.write_text(f"---{fm}---{body[:at + 1]}{note}{body[at + 1:]}", encoding="utf-8")
     for f in list(out.rglob("*")):
         if f.is_file() and f.read_bytes().startswith(b"#!"):
             f.unlink()

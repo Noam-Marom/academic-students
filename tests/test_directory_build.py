@@ -127,3 +127,22 @@ def test_license_ships_as_license_txt(built):
     assert not (built / "LICENSE").exists()
     assert (built / "LICENSE.txt").read_bytes() == (ROOT / "LICENSE").read_bytes()
     assert all("." in p.name for p in _files(built)), [p.name for p in _files(built) if "." not in p.name]
+
+
+TEXT_LIMIT = 500 * 1024
+PACK_HOME = "assignment-coach"
+
+
+def test_text_fits_the_unverified_publisher_limit_with_room_to_grow(built):
+    """v0.4.0 was refused: 'New plugins with over 500 KiB of text accepted only from Verified organizations'."""
+    total = sum(p.stat().st_size for p in _files(built) if p.suffix.lower() not in {".png", ".jpg", ".gif"})
+    assert total <= TEXT_LIMIT * 0.85, f"{total / 1024:.0f} KiB"
+
+
+def test_discipline_packs_ship_once_and_the_other_skills_point_to_them(built):
+    homes = sorted(p.parent.parent.parent.name for p in built.glob("skills/*/references/disciplines/*.md"))
+    assert set(homes) == {PACK_HOME}
+    for skill in ["academic-writing", "exam-prep", "assignment-judge"]:
+        body = (built / f"skills/{skill}/SKILL.md").read_text(encoding="utf-8")
+        note = body.split("## Directory edition")[1].split("\n## ")[0]
+        assert f"../{PACK_HOME}/references/disciplines/" in note, skill
