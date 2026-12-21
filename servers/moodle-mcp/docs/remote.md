@@ -64,8 +64,10 @@ claude.ai → **Plugins** (or **Settings → Connectors**) → **Add custom conn
 - **URL:** `https://<your-service>.onrender.com/mcp`
 - **Authentication:** API key, sent as `Authorization: Bearer <key>`; paste your `MCP_API_KEY`.
 
-Free plans can add one custom connector. Connectors added on claude.ai are available in the same account's
-apps. Then say "what's due this week on Moodle?" or `/moodle`.
+Free plans can add one custom connector. The connector belongs to your account and its requests come from
+Anthropic's cloud, so it is not tied to one device; check Anthropic's
+[custom connector guide](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp)
+for which apps currently list custom connectors. Then say "what's due this week on Moodle?" or `/moodle`.
 
 ## Privacy and safety
 

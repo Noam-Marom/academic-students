@@ -154,3 +154,20 @@ def test_remote_server_tells_the_student_how_to_fix_a_token_on_the_host():
     assert "MOODLE_TOKEN" in server.instructions and "terminal" not in server.instructions
     remote_hint = remote.REMOTE_HOW_TO_LOGIN
     assert "MOODLE_TOKEN" in remote_hint and "password" not in remote_hint.lower().replace("never a password", "")
+
+
+def test_a_websocket_never_reaches_the_app_without_the_key():
+    import asyncio
+    reached, sent = [], []
+
+    async def app(scope, receive, send):
+        reached.append(scope["type"])
+
+    async def send(msg):
+        sent.append(msg)
+
+    async def receive():
+        return {"type": "websocket.connect"}
+
+    asyncio.run(remote.BearerAuth(app, KEY)({"type": "websocket", "path": "/mcp", "headers": []}, receive, send))
+    assert reached == [] and sent and sent[0]["type"] == "websocket.close"

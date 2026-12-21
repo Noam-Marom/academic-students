@@ -61,8 +61,12 @@ class BearerAuth:
         self.expected = f"Bearer {api_key}".encode()
 
     async def __call__(self, scope: dict, receive: Callable, send: Callable) -> None:
-        if scope["type"] != "http":
+        if scope["type"] == "lifespan":
             return await self.app(scope, receive, send)
+        if scope["type"] != "http":  # no websockets or other scopes: the server speaks HTTP only
+            if scope["type"] == "websocket":
+                await send({"type": "websocket.close", "code": 1008})
+            return None
         if scope["path"] in OPEN_PATHS:
             return await _respond(send, 200, {"ok": True})
         given = dict(scope.get("headers") or []).get(b"authorization", b"")

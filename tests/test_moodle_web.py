@@ -27,3 +27,9 @@ def test_remote_guide_covers_token_deploy_connect_and_privacy():
                  "custom connector", "/mcp", "Bearer", "/healthz", "free", "revoke", "read-only"]:
         assert must in text, must
     assert "password" in text and "never" in text
+
+
+def test_remote_guide_does_not_promise_phone_support_beyond_the_docs():
+    text = REMOTE.read_text(encoding="utf-8")
+    assert "are available in the same account's apps" not in text
+    assert "support.claude.com" in text
