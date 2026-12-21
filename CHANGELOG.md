@@ -4,6 +4,26 @@ All notable changes to this plugin are recorded here. Format: [Keep a Changelog]
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-21
+
+### Added
+- **README in seven more languages:** 简体中文, Español, Português, Français, 日本語, 한국어, العربية (Arabic checked
+  right-to-left).
+- **For researchers and lecturers** section in the README, and `CITATION.cff`.
+
+### Changed
+- `moodle-sync` tries the student's own signed-in browser (Claude in Chrome: no token, nothing to install) right
+  after an already connected server, and the browser path starts with what the student does first.
+- Every skill's description (the brief shown when you browse skills) is rewritten in English only: the first
+  sentence says what the skill does, then when to use it and what it is not for. All nine are under 640
+  characters (they were up to 1,008).
+- README pitch: you decide how much help you get; stale numbers fixed.
+- Gemini extension: no Canvas claim beyond the browser path; the Moodle server runs with `uv run --frozen`.
+
+### Fixed
+- The directory build ships the license as `LICENSE.txt`: the plugin directory refused v0.3.4 because `LICENSE`
+  has no extension.
+
 ## [0.3.4] - 2026-11-08
 
 ### Removed

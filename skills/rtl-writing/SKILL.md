@@ -1,6 +1,6 @@
 ---
 name: rtl-writing
-description: "Write right-to-left languages — Hebrew (עברית), Arabic (العربية), Persian (فارسی), Urdu — mixed with English technical terms so they render correctly, in chat and in files (Markdown, Word, LaTeX, PowerPoint). Use when the user types /rtl-writing, /academic-students:rtl-writing or the old /hebrew-with-english; when they complain that lines come out flipped, mirrored or with punctuation on the wrong side (\"השורות יוצאות הפוכות\", \"הנקודה קופצת\", \"النص مقلوب\", \"the Arabic is mirrored\"); when they ask for an RTL document, summary or slide deck that contains English terms; or when another skill in this plugin is about to write RTL prose into a file. Once invoked, keep applying it to every later reply until the user says to stop. Do not trigger just because the user wrote in an RTL language, and not for translation requests."
+description: "Writes Hebrew, Arabic, Persian or Urdu mixed with English terms so it renders right-to-left correctly, in chat and in files (Markdown, Word, LaTeX, PowerPoint). Use when the user types /rtl-writing (or the old /hebrew-with-english), says lines come out flipped or punctuation jumps, or asks for an RTL document with English terms; then keep applying it until told to stop. Not for translation, and not just because the user writes in an RTL language."
 license: MIT
 ---
 # RTL writing (Hebrew, Arabic, Persian, Urdu with English terms)

@@ -1,6 +1,6 @@
 ---
 name: lecture-notes
-description: "Turn lecture slides (PPTX/PDF, including speaker notes and hidden slides), a recording (transcribed locally, never uploaded), a Zoom/YouTube transcript (.vtt/.srt) or board photos into a structured summary in the course's own terminology: concepts and definitions, formulas in LaTeX, examples, what sounds like exam material, open questions for the lecturer; every addition not in the source is marked [הרחבה]; new terms go to the course glossary. Use when the student says \"תסכם לי את ההרצאה\", \"סיכום הרצאה\", \"יש לי הקלטה של השיעור\", \"תמלול\", \"המצגת של שבוע 5\", \"summarise this lecture\", \"notes from these slides\", \"transcribe the recording\", or hands over a deck or recording. Do NOT use for past exams or a mock exam (exam-prep), an assignment or homework question (assignment-coach), writing a paper (academic-writing), or downloading the slides from Moodle (moodle-sync)."
+description: "Turns lecture slides, recordings, transcripts or board photos into structured notes in the course's own terms: concepts, definitions, formulas, examples and likely exam material, with anything not in the source marked. Recordings are transcribed locally. Use when a student says \"summarise this lecture\", \"notes from these slides\" or \"transcribe the recording\". Not for past exams (exam-prep), assignments (assignment-coach) or downloading slides from Moodle (moodle-sync)."
 license: MIT
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: assignment-judge
-description: "Estimate the grade a piece of coursework would get, by grading it the way an expert professor who teaches that course, to that year of that degree, would grade it against the assignment's own instructions and rubric — per-criterion scores with quoted evidence, the deductions, a grade range, and what would raise it most. Any work type in any degree: problem sets, code, lab reports, seminar papers, legal opinions, design projects. Use for \"מה הציון שהייתי מקבל\", \"כמה הייתי מקבל על העבודה הזו\", \"תבדוק לי כמו מרצה\", \"תן ציון לעבודה לפי ההוראות\", \"תהיה הבודק של הקורס\", \"what grade would this get\", \"grade my assignment like my professor would\", \"how many points would I lose\", \"which version scores higher\". Do NOT use for finding and explaining the mistakes in a solution so the student fixes them (assignment-coach `check`), for improving the writing of a paper (academic-writing `feedback`), or for grading answers to a practice exam (exam-prep)."
+description: "Estimates the grade your professor would give a piece of coursework: per-criterion scores against the assignment's own instructions and rubric, quoted evidence for every deduction, a grade range, and what would raise it most. Use when a student asks \"what grade would this get?\", \"grade it like my professor\" or \"how many points would I lose?\". Not for finding and fixing mistakes (assignment-coach), improving the writing of a paper (academic-writing) or grading a practice exam (exam-prep)."
 license: MIT
 ---
 
