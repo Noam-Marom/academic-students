@@ -6,7 +6,9 @@
 
 לסטודנטים באוניברסיטאות ובמכללות בכל רמה: תואר ראשון, תואר שני ודוקטורט, בכל תחום ובכל מדינה. חינמי ובקוד פתוח.
 
-קישורים: [English](README.md) · [התקנה](#התקנה) · [ארכיטקטורה](docs/architecture/c4.md) · [מסמך האפיון](docs/superpowers/specs/2026-11-02-academic-students-plugin-design.md) · [דיונים](https://github.com/Noam-Marom/academic-students/discussions) · [תרומה לפרויקט](CONTRIBUTING.md) · [חסות](https://github.com/sponsors/Noam-Marom)
+שפות: [English](README.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md)
+
+קישורים: [התקנה](#התקנה) · [ארכיטקטורה](docs/architecture/c4.md) · [מסמך האפיון](docs/superpowers/specs/2026-11-02-academic-students-plugin-design.md) · [דיונים](https://github.com/Noam-Marom/academic-students/discussions) · [תרומה לפרויקט](CONTRIBUTING.md) · [חסות](https://github.com/sponsors/Noam-Marom)
 
 תשעה סקילים שעובדים יחד:
 

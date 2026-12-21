@@ -30,7 +30,9 @@ Claude Code), **OpenAI Codex**, **Gemini CLI**, **Cursor**, **GitHub Copilot** a
 
 <p align="center"><sub>A real run on <a href="docs/examples/scanner/assignment.docx">this sample assignment</a>: the trap is invisible in Word, plain text to the AI, and caught before the assistant reads it.</sub></p>
 
-[עברית](README.he.md) · [Install](#install) · [Architecture](docs/architecture/c4.md) · [Design spec](docs/superpowers/specs/2026-11-02-academic-students-plugin-design.md) · [Discussions](https://github.com/Noam-Marom/academic-students/discussions) · [Contributing](CONTRIBUTING.md) · [Sponsor](https://github.com/sponsors/Noam-Marom)
+[עברית](README.he.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md)
+
+[Install](#install) · [Architecture](docs/architecture/c4.md) · [Design spec](docs/superpowers/specs/2026-11-02-academic-students-plugin-design.md) · [Discussions](https://github.com/Noam-Marom/academic-students/discussions) · [Contributing](CONTRIBUTING.md) · [Sponsor](https://github.com/sponsors/Noam-Marom)
 
 ## Why
 
