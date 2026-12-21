@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use academic-students in teaching or research, please cite it as below."
+title: "academic-students: an open study toolkit for AI assistants"
+type: software
+authors:
+  - family-names: Marom
+    given-names: Noam
+  - family-names: Silbershtein
+    given-names: Eyal
+version: 0.3.4
+license: MIT
+repository-code: "https://github.com/Noam-Marom/academic-students"
+url: "https://github.com/Noam-Marom/academic-students"
+keywords:
+  - agent skills
+  - education
+  - prompt injection
+  - academic writing
+  - Moodle
+  - right-to-left
+abstract: >-
+  Nine Agent Skills and a read-only Moodle MCP server for university students: assignment coaching, rubric-based
+  grade estimates, academic writing with verified citations, exam preparation, lecture notes, study planning,
+  right-to-left writing, and a scanner for hidden prompt injections in course files.

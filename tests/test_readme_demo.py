@@ -36,3 +36,21 @@ def test_readme_discloses_what_the_plugin_runs_and_sends():
     section = text.split("## What it runs and sends", 1)[1].split("\n## ", 1)[0]
     for needle in ["PyPI", "uv.lock", "your own Moodle", "keychain", "no telemetry", "locally"]:
         assert needle in section, needle
+
+
+def test_readme_covers_web_and_phone_academics_and_current_numbers():
+    import yaml
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    for heading in ["## Use it on the web and your phone", "## For researchers and lecturers"]:
+        assert heading in text, heading
+    web = text.split("## Use it on the web and your phone")[1].split("\n## ")[0]
+    assert "servers/moodle-mcp/docs/remote.md" in web and "Claude in Chrome" in web
+    acad = text.split("## For researchers and lecturers")[1].split("\n## ")[0]
+    assert "CITATION.cff" in acad and "benchmark" in acad
+    for stale in ["asks at most two questions", "740+"]:
+        assert stale not in text, stale
+    cff = yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))
+    assert cff["cff-version"] == "1.2.0" and cff["license"] == "MIT"
+    assert cff["repository-code"] == "https://github.com/Noam-Marom/academic-students"
+    assert [a["family-names"] for a in cff["authors"]] == ["Marom", "Silbershtein"]
+    assert cff["version"] == json.loads((ROOT / ".claude-plugin/plugin.json").read_text())["version"]
