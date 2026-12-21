@@ -4,17 +4,14 @@
     moodle-mcp logout <site>                              forget the stored token
     moodle-mcp status                                     which sites are logged in and whether the tokens work
     moodle-mcp serve                                      run the MCP server over stdio (the default)
-    moodle-mcp serve --http                               run it over HTTP for a remote host (see docs/remote.md)
-    moodle-mcp export-env <site> --out FILE               write MOODLE_SITE/MOODLE_TOKEN to a private file for that host
 
 The token goes to the OS keychain (fallback: a 0600 file). Nothing this command prints ever contains the
-token, the private token or the password; `export-env` writes the token only into a new 0600 file.
+token, the private token or the password.
 """
 from __future__ import annotations
 
 import argparse
 import getpass
-import os
 import sys
 import webbrowser
 from datetime import datetime, timezone
@@ -44,14 +41,7 @@ def _parser() -> argparse.ArgumentParser:
     logout = sub.add_parser("logout", help="delete the stored token for a site")
     logout.add_argument("site")
     sub.add_parser("status", help="list logged-in sites and check their tokens")
-    serve = sub.add_parser("serve", help="run the MCP server over stdio (default) or HTTP (--http)")
-    serve.add_argument("--http", action="store_true",
-                       help="serve over streamable HTTP; reads MOODLE_SITE, MOODLE_TOKEN, MCP_API_KEY from the environment")
-    serve.add_argument("--host", default="0.0.0.0")
-    serve.add_argument("--port", type=int, default=None, help="default: $PORT, else 8000")
-    export = sub.add_parser("export-env", help="write MOODLE_SITE and MOODLE_TOKEN to a new private file, for a remote host")
-    export.add_argument("site")
-    export.add_argument("--out", required=True, help="a file that does not exist yet")
+    sub.add_parser("serve", help="run the MCP server over stdio (default)")
     return parser
 
 
@@ -152,49 +142,11 @@ def cmd_status(store: Store, http: httpx.Client) -> int:
     return 0 if any_valid else 1
 
 
-def cmd_serve_http(args: argparse.Namespace, run_fn: Callable[..., Any] | None) -> int:
-    from . import remote
-    env = dict(os.environ)
-    problems = remote.check_config(env)
-    if problems:
-        for p in problems:
-            _err(p)
-        return 2
-    from .server import build_server
-    server = build_server(client_factory=remote.env_client_factory(env), remote=True)
-    port = args.port or int(env.get("PORT") or 8000)
-    if run_fn is None:
-        import uvicorn
-        run_fn = lambda app, host, port: uvicorn.run(app, host=host, port=port)  # noqa: E731
-    run_fn(remote.http_app(server, env["MCP_API_KEY"]), host=args.host, port=port)
-    return 0
-
-
-def cmd_export_env(args: argparse.Namespace, store: Store) -> int:
-    creds = store.load(args.site)
-    if creds is None:
-        _err(f"no login stored for {site_host(args.site)}; run first: moodle-mcp login {args.site}")
-        return 1
-    try:
-        fd = os.open(args.out, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    except FileExistsError:
-        _err(f"{args.out} already exists; nothing was written. Choose a new file name.")
-        return 1
-    with os.fdopen(fd, "w", encoding="utf-8") as fh:
-        fh.write(f"MOODLE_SITE={creds.site}\nMOODLE_TOKEN={creds.token}\n")
-    _say(f"Wrote {args.out} (private, mode 600). It holds your Moodle token: copy the two values into your "
-         f"host's secret settings, then delete the file. Never paste it into a chat.")
-    return 0
-
-
 def main(argv: list[str] | None = None, *, store: Store | None = None, http: httpx.Client | None = None,
          getpass_fn: Callable[[str], str] = getpass.getpass, input_fn: Callable[[str], str] = input,
-         opener: Callable[[str], Any] = webbrowser.open, serve_fn: Callable[[], int] | None = None,
-         run_fn: Callable[..., Any] | None = None) -> int:
+         opener: Callable[[str], Any] = webbrowser.open, serve_fn: Callable[[], int] | None = None) -> int:
     args = _parser().parse_args(sys.argv[1:] if argv is None else argv)
     command = args.command or "serve"
-    if command == "serve" and getattr(args, "http", False):
-        return cmd_serve_http(args, run_fn)
     if command == "serve":
         if serve_fn is None:
             from .server import serve as serve_fn  # lazy: `login` must work even if the MCP stack is broken
@@ -205,8 +157,6 @@ def main(argv: list[str] | None = None, *, store: Store | None = None, http: htt
         return cmd_login(args, store, http, getpass_fn, input_fn, opener)
     if command == "logout":
         return cmd_logout(args, store)
-    if command == "export-env":
-        return cmd_export_env(args, store)
     if command == "status":
         return cmd_status(store, http)
     _parser().print_help()
