@@ -23,6 +23,7 @@ try:  # mcp 1.x
 except ImportError:  # mcp >= 2 renamed FastMCP; same tool()/run() API
     from mcp.server.mcpserver import MCPServer as FastMCP  # type: ignore[no-redef]
 
+from .remote import REMOTE_EXCLUDED, REMOTE_HOW_TO_LOGIN, REMOTE_INSTRUCTIONS
 from .client import MoodleClient, strip_token
 from .errors import AuthError, MoodleError, TransportError
 from .htmltext import html_to_markdown, html_to_text
@@ -87,13 +88,14 @@ def _error(kind: str, message: str, **extra: Any) -> dict[str, Any]:
 
 
 def build_server(client_factory: Callable[[], MoodleClient] | None = None,
-                 store: Store | None = None) -> FastMCP:
+                 store: Store | None = None, remote: bool = False) -> FastMCP:
     """Create the server. `client_factory` is injected by tests; the default reads the credential store.
 
     The returned server has a `tools` attribute: {tool name → the plain function}.
     """
     factory = client_factory or default_client_factory(store)
-    server = FastMCP("moodle", instructions=SERVER_INSTRUCTIONS)
+    server = FastMCP("moodle", instructions=REMOTE_INSTRUCTIONS if remote else SERVER_INSTRUCTIONS)
+    how_to_login = REMOTE_HOW_TO_LOGIN if remote else HOW_TO_LOGIN
     tools: dict[str, Callable[..., Any]] = {}
     cache: dict[str, MoodleClient] = {}
 
@@ -111,10 +113,10 @@ def build_server(client_factory: Callable[[], MoodleClient] | None = None,
             try:
                 return fn(*args, **kwargs)
             except NotLoggedIn as exc:
-                return _error("not_logged_in", str(exc), how_to_login=HOW_TO_LOGIN)
+                return _error("not_logged_in", str(exc), how_to_login=how_to_login)
             except AuthError as exc:
                 cache.pop("client", None)  # re-read the store next time: the student may re-login
-                return _error("auth", strip_token(str(exc), token), how_to_login=HOW_TO_LOGIN)
+                return _error("auth", strip_token(str(exc), token), how_to_login=how_to_login)
             except MoodleError as exc:
                 return _error("moodle", strip_token(exc.message, token), errorcode=exc.errorcode)
             except TransportError as exc:
@@ -127,6 +129,8 @@ def build_server(client_factory: Callable[[], MoodleClient] | None = None,
         return run
 
     def tool(fn: Callable[..., Any]) -> Callable[..., Any]:
+        if remote and fn.__name__ in REMOTE_EXCLUDED:  # would write to the host's disk, not the student's
+            return fn
         wrapped = guarded(fn)
         server.tool()(wrapped)
         tools[fn.__name__] = wrapped
@@ -141,16 +145,16 @@ def build_server(client_factory: Callable[[], MoodleClient] | None = None,
         try:
             c = client()
         except NotLoggedIn as exc:
-            return {"logged_in": False, "message": str(exc), "how_to_login": HOW_TO_LOGIN}
+            return {"logged_in": False, "message": str(exc), "how_to_login": how_to_login}
         try:
             info = c.call("core_webservice_get_site_info")
         except AuthError:
             cache.pop("client", None)
             return {"logged_in": False, "site": c.site, "token_valid": False, "error": "auth",
-                    "message": "the stored token is invalid or expired", "how_to_login": HOW_TO_LOGIN}
+                    "message": "the stored token is invalid or expired", "how_to_login": how_to_login}
         except (MoodleError, TransportError) as exc:
             return {"logged_in": False, "site": c.site, "token_valid": None, "error": "transport",
-                    "message": strip_token(str(exc), c.token), "how_to_login": HOW_TO_LOGIN}
+                    "message": strip_token(str(exc), c.token), "how_to_login": how_to_login}
         c.userid = int(info["userid"])
         return {
             "logged_in": True, "token_valid": True, "site": c.site, "sitename": info.get("sitename"),

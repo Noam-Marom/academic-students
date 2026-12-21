@@ -1,0 +1,18 @@
+# One-click deploy of the read-only Moodle MCP server on Render's free plan, under the student's own account.
+# Full guide: servers/moodle-mcp/docs/remote.md
+services:
+  - type: web
+    name: moodle-mcp
+    runtime: docker
+    plan: free
+    dockerfilePath: ./servers/moodle-mcp/Dockerfile
+    dockerContext: ./servers/moodle-mcp
+    healthCheckPath: /healthz
+    autoDeploy: false
+    envVars:
+      - key: MOODLE_SITE
+        sync: false
+      - key: MOODLE_TOKEN
+        sync: false
+      - key: MCP_API_KEY
+        generateValue: true

@@ -581,6 +581,7 @@ dependencies = [
     { name = "httpx" },
     { name = "keyring" },
     { name = "mcp" },
+    { name = "uvicorn" },
 ]
 
 [package.optional-dependencies]
@@ -596,6 +597,7 @@ requires-dist = [
     { name = "mcp", specifier = ">=1.2" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8" },
     { name = "respx", marker = "extra == 'dev'", specifier = ">=0.21" },
+    { name = "uvicorn", specifier = ">=0.30" },
 ]
 provides-extras = ["dev"]
 
