@@ -4,6 +4,16 @@ All notable changes to this plugin are recorded here. Format: [Keep a Changelog]
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-21
+
+### Fixed
+- The Moodle server crashed at start on Windows ("No time zone found with key Asia/Jerusalem"): Windows has no
+  system time-zone database. `tzdata` now ships with the server, and a missing zone falls back to the computer's
+  local time zone instead of stopping the server.
+- The plugin-directory build fits the 500 KiB text limit for publishers that are not Verified (v0.4.0 was
+  refused at 593 KiB): the twelve discipline packs ship once, in `assignment-coach`, and the three other skills
+  that use them read them from there (365 KiB in all). The GitHub install is unchanged.
+
 ## [0.4.0] - 2026-12-21
 
 ### Added
