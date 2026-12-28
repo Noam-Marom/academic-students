@@ -115,8 +115,9 @@ def test_a_version_bump_on_main_publishes_the_release_and_the_directory_build():
     on = wf.get("on", wf.get(True))
     assert on["push"]["branches"] == ["main"]
     assert ".claude-plugin/plugin.json" in on["push"]["paths"]
-    steps = " ".join(str(s.get("run", "")) for s in wf["jobs"]["release"]["steps"])
+    steps = " ".join(str(s.get("run", "")) for job in wf["jobs"].values() for s in job.get("steps", []))
     assert "--target" in steps and "already released" in steps
+    assert "version" in wf["jobs"]["release"]["needs"]
     assert wf["jobs"]["directory"]["uses"] == "./.github/workflows/directory.yml"
     assert wf["jobs"]["directory"]["needs"] == "release"
     d = yaml.safe_load((ROOT / ".github/workflows/directory.yml").read_text())

@@ -38,7 +38,7 @@ The plugin's `.mcp.json` starts it with `uv run --frozen --directory ${CLAUDE_PL
 | `list_quizzes(course_id)` | quiz metadata only |
 | `download_file(file_url, dest_dir)` | local path + sha256 |
 | `sync_course(course_id, dest_dir)` | mirrors the course (see `skills/moodle-sync/references/folder-layout.md`), returns new/changed/removed |
-| `export_calendar_ics(dest_path)` | writes the whole calendar as `.ics` |
+| `export_calendar_ics(dest_path)` | writes the whole calendar to a new `.ics` file (never replaces an existing file) |
 
 Timestamps are ISO 8601 in `Asia/Jerusalem`, with the epoch kept as `*_ts`. Errors come back as
 `{"error": "auth" | "not_logged_in" | "moodle" | "transport" | "forbidden", "message": …}`.

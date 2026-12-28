@@ -76,7 +76,7 @@ def test_wants_browser_login_decision():
 def test_login_with_password_posts_once_and_returns_tokens():
     route = respx.post(TOKEN_PHP).mock(return_value=httpx.Response(200, json=load_fixture("token_ok.json")))
     out = auth.login_with_password(SITE, "student01", "hunter2", httpx.Client())
-    assert out == {"token": TOKEN, "privatetoken": PRIVATE_TOKEN}
+    assert out == {"token": TOKEN}
     assert route.call_count == 1
     fields = dict(httpx.QueryParams(route.calls.last.request.content.decode()))
     assert fields == {"username": "student01", "password": "hunter2", "service": "moodle_mobile_app"}
@@ -130,7 +130,7 @@ def test_new_passport_is_a_random_float_string():
 
 def test_parse_launch_payload_from_full_link():
     out = auth.parse_launch_payload(f"academicstudents://token={payload()}", SITE, PASSPORT)
-    assert out == {"token": TOKEN, "privatetoken": PRIVATE_TOKEN}
+    assert out == {"token": TOKEN}
 
 
 def test_parse_launch_payload_from_bare_base64_and_urlencoded():
@@ -140,7 +140,7 @@ def test_parse_launch_payload_from_bare_base64_and_urlencoded():
 
 def test_parse_launch_payload_without_privatetoken():
     out = auth.parse_launch_payload(payload(private=None), SITE, PASSPORT)
-    assert out == {"token": TOKEN, "privatetoken": None}
+    assert out == {"token": TOKEN}
 
 
 def test_parse_launch_payload_accepts_http_https_swap_like_the_official_app():
@@ -169,7 +169,7 @@ def test_login_via_browser_opens_launch_url_and_reads_pasted_link(capsys):
         return f"academicstudents://token={payload()}"
 
     out = auth.login_via_browser(SITE, httpx.Client(), opener=opened.append, reader=reader, passport=PASSPORT)
-    assert out == {"token": TOKEN, "privatetoken": PRIVATE_TOKEN}
+    assert out == {"token": TOKEN}
     [url] = opened
     assert httpx.URL(url).params["passport"] == PASSPORT
     captured = capsys.readouterr()

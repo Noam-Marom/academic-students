@@ -1,11 +1,12 @@
 """Where the Moodle token lives: the OS keychain, or a 0600 file when there is no keychain.
 
 `keyring` service `moodle-mcp`, username = the site's host (`moodle.bgu.ac.il`), secret = JSON
-`{"site","token","privatetoken"|null,"userid","username","created"}`. When `keyring` is missing or has
+`{"site","token","userid","username","created"}`. When `keyring` is missing or has
 no usable backend (headless Linux, CI), the same JSON goes to `~/.config/moodle-mcp/credentials.json`
 with mode 0600 and a one-line warning on stderr. Hosts are listed in `sites.json` next to it (hosts
 only, no secrets) because the keychain API cannot enumerate entries. Only the token is ever stored;
-a password never reaches this module.
+a password never reaches this module. Entries written before 0.4.4 also held Moodle's `privatetoken`, which nothing
+used: reading such an entry rewrites it without.
 """
 from __future__ import annotations
 
@@ -41,7 +42,6 @@ def site_host(site: str) -> str:
 class Credentials:
     site: str
     token: str
-    privatetoken: str | None
     userid: int
     username: str
     created: str
@@ -53,7 +53,7 @@ class Credentials:
     def from_json(cls, raw: str, site: str | None = None) -> "Credentials":
         data = json.loads(raw)
         data.setdefault("site", site)
-        return cls(**data)
+        return cls(**{k: v for k, v in data.items() if k in cls.__dataclass_fields__})
 
 
 def _keyring_error(name: str) -> type[BaseException]:
@@ -154,15 +154,22 @@ class Store:
             try:
                 raw = keyring.get_password(KEYRING_SERVICE, host)
                 if raw:
-                    return Credentials.from_json(raw, site=self._read_index().get(host, site))
+                    creds = Credentials.from_json(raw, site=self._read_index().get(host, site))
+                    if "privatetoken" in json.loads(raw):
+                        keyring.set_password(KEYRING_SERVICE, host, creds.to_json())
+                    return creds
             except _keyring_error("NoKeyringError") as exc:
                 if self._backend == "keyring":
                     raise
                 self._warn_fallback(exc)
-        entry = self._read_file().get(host)
+        data = self._read_file()
+        entry = data.get(host)
         if entry:
-            entry.setdefault("site", self._read_index().get(host, site))
-            return Credentials(**entry)
+            creds = Credentials.from_json(json.dumps(entry), site=self._read_index().get(host, site))
+            if "privatetoken" in entry:
+                data[host] = json.loads(creds.to_json())
+                self._write_file(data)
+            return creds
         return None
 
     def delete(self, site: str) -> None:

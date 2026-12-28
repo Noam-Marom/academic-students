@@ -4,6 +4,34 @@ All notable changes to this plugin are recorded here. Format: [Keep a Changelog]
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-12-28
+
+Security release. Everyone who installed from GitHub should update. Thanks to Uri Shulman (@tauly420) for the
+private report (GHSA-pmjm-gp9h-x3wq).
+
+If you use the Moodle server and ever shared its log output, reset your Moodle token: in Moodle, Preferences →
+Security keys.
+
+### Security
+- Scanner: scanning a folder with a prepared `.git` could run a program named in that folder's git settings. Git now
+  reads the history through a clean temporary view and never sees the scanned folder's settings.
+- Moodle server: the token was written to the server's log output on every file download, and the calendar token on
+  every calendar export. Neither is logged any more, and error messages leave out the query part of addresses.
+- Moodle server: the token is sent only to the Moodle site you logged in to, for every download.
+- Moodle login refuses addresses that are not `https://` (except a test Moodle on your own computer).
+- Moodle's second secret (`privatetoken`) is no longer stored, and is removed from existing entries when they are read.
+- Calendar export writes only new files that end in `.ics`; it never replaces a file or writes through a link.
+- Release jobs: only the publishing job can write to the repository, and it installs no packages. Actions are pinned
+  to commits and Python packages to hashes.
+
+### Fixed
+- Scanner: files it could not check (over 200 MB, inside `build/`-type folders of an archive, unsupported or damaged
+  archives, encrypted files, unreadable git history) are listed as `NOT CHECKED`, and quick mode no longer lets other
+  skills continue as if they were clean.
+- Scanner: `--out` could delete a folder that happened to contain a `report.md`. It now replaces only its own files.
+- Moodle sync no longer replaces a file you edited: the new version is saved beside it as `<name> (from Moodle)`.
+- The login message no longer says that logging out cancels the token; it explains how to do that in Moodle.
+
 ## [0.4.3] - 2026-12-21
 
 ### Fixed

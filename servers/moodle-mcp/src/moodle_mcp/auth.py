@@ -22,7 +22,7 @@ import secrets
 import sys
 import webbrowser
 from typing import Any, Callable
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 
 import httpx
 
@@ -36,10 +36,21 @@ _TOKEN_RE = re.compile(r"token=([^&\s]+)")
 
 
 def normalise_site(site: str) -> str:
-    """`moodle.bgu.ac.il/` → `https://moodle.bgu.ac.il`."""
+    """`moodle.bgu.ac.il/` → `https://moodle.bgu.ac.il`. Unencrypted addresses are refused: the password and the
+    token would travel readable. Only a test Moodle on this computer may use http."""
     site = site.strip()
     if "://" not in site:
         site = "https://" + site
+    try:
+        parts = urlsplit(site)
+        host = (parts.hostname or "").lower()
+    except ValueError:
+        parts, host = None, ""
+    local = host in ("localhost", "127.0.0.1", "::1")
+    if parts is None or not host or "@" in parts.netloc or not (
+            parts.scheme.lower() == "https" or (parts.scheme.lower() == "http" and local)):
+        raise AuthError("insecure address", "the Moodle address must start with https:// so that your password and "
+                                            "token are encrypted on the way")
     return site.rstrip("/")
 
 
@@ -88,7 +99,8 @@ def wants_browser_login(config: dict) -> bool:
 # -- username / password -------------------------------------------------------------------------------
 
 def login_with_password(site: str, username: str, password: str, http: httpx.Client) -> dict:
-    """One POST to `login/token.php`; returns {"token", "privatetoken"}. Maps Moodle's errorcode to AuthError."""
+    """One POST to `login/token.php`; returns {"token"} (Moodle's second
+    secret, `privatetoken`, is not needed and is dropped). Maps Moodle's errorcode to AuthError."""
     site = normalise_site(site)
     try:
         resp = http.post(f"{site}/login/token.php",
@@ -103,7 +115,7 @@ def login_with_password(site: str, username: str, password: str, http: httpx.Cli
         raise TransportError("login/token.php did not answer with JSON — the site may require browser (SSO) "
                              "login; try `moodle-mcp login <site> --browser`") from None
     if isinstance(body, dict) and body.get("token"):
-        return {"token": body["token"], "privatetoken": body.get("privatetoken") or None}
+        return {"token": body["token"]}
     if isinstance(body, dict) and body.get("errorcode"):
         message = str(body.get("error") or body.get("message") or body["errorcode"]).replace(password, "<password>")
         raise AuthError(body["errorcode"], message)
@@ -145,7 +157,7 @@ def parse_launch_payload(pasted: str, site: str, passport: str) -> dict:
     swapped = site.replace("https://", "http://", 1) if site.startswith("https://") else site.replace("http://", "https://", 1)
     if parts[0] not in (_signature(site, passport), _signature(swapped, passport)):
         raise AuthError("signature mismatch", "the login link was not issued for this site and login attempt")
-    return {"token": parts[1], "privatetoken": parts[2] if len(parts) > 2 and parts[2] else None}
+    return {"token": parts[1]}
 
 
 def login_via_browser(site: str, http: httpx.Client, opener: Callable[[str], Any] = webbrowser.open,

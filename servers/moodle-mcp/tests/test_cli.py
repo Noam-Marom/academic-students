@@ -71,7 +71,7 @@ def test_password_login_stores_credentials_and_prints_no_secret(moodle, store, c
     assert code == 0, err
     creds = store.load(SITE)
     assert creds is not None
-    assert creds.token == TOKEN and creds.privatetoken == PRIVATE_TOKEN
+    assert creds.token == TOKEN
     assert creds.userid == 42 and creds.username == "student01" and creds.site == SITE and creds.created
     assert "student01" in out and "Example University Moodle" in out
     assert_no_secrets(out, err)
@@ -150,7 +150,7 @@ def test_typeoflogin_2_picks_browser_flow_and_never_asks_for_a_password(moodle, 
     assert code == 0, err
     assert not token_route.called
     assert "launch.php" in opened[0] and "confirmed=1" in opened[0]
-    assert store.load(SITE).token == TOKEN and store.load(SITE).privatetoken == PRIVATE_TOKEN
+    assert store.load(SITE).token == TOKEN
     assert_no_secrets(out, err)
 
 

@@ -8,9 +8,12 @@ it raises so that no exception, log line or tool result can leak it.
 from __future__ import annotations
 
 import hashlib
+import logging
 import os
+import re
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import httpx
 
@@ -18,6 +21,12 @@ from . import __version__
 from .errors import AuthError, MoodleError, TransportError
 
 USER_AGENT = f"academic-students-moodle-mcp/{__version__}"
+
+
+# httpx logs every request URL at INFO, the MCP server turns INFO on, and Moodle wants the token of a file download
+# in the URL. Apps keep a server's log output in files people share when asking for help, so these stay quiet.
+for _name in ("httpx", "httpcore"):
+    logging.getLogger(_name).setLevel(logging.WARNING)
 
 
 def default_http() -> httpx.Client:
@@ -79,6 +88,23 @@ def strip_token(text: str, token: str) -> str:
     return text.replace(token, TOKEN_PLACEHOLDER)
 
 
+def without_query(text: str) -> str:
+    """Drop the query string of every URL in a message: that is where Moodle URLs carry their secrets."""
+    return re.sub(r"(https?://[^\s?'\"]+)\?[^\s'\"]*", r"\1", text)
+
+
+def _origin(url: str) -> tuple[str, str, int | None, str] | None:
+    """(scheme, host, port, path) for comparing addresses; None when the address is malformed or has a login in it."""
+    try:
+        u = urlsplit(url)
+        port = u.port or {"https": 443, "http": 80}.get(u.scheme.lower())
+    except ValueError:
+        return None
+    if not u.hostname or "@" in u.netloc:
+        return None
+    return u.scheme.lower(), u.hostname.lower(), port, u.path
+
+
 class MoodleClient:
     def __init__(self, site: str, token: str, http: httpx.Client | None = None, userid: int | None = None):
         self.site = site.rstrip("/")
@@ -89,7 +115,7 @@ class MoodleClient:
     # -- helpers ---------------------------------------------------------------------------------------
 
     def _strip(self, text: Any) -> str:
-        return strip_token(str(text), self.token)
+        return without_query(strip_token(str(text), self.token))
 
     def _raise_for_moodle_error(self, payload: Any) -> None:
         if not isinstance(payload, dict):
@@ -123,8 +149,12 @@ class MoodleClient:
         return payload
 
     def is_site_url(self, url: str) -> bool:
-        """True when `url` belongs to this Moodle site (same scheme, host and path prefix)."""
-        return url == self.site or url.startswith(self.site + "/")
+        """True when `url` belongs to this Moodle site (same scheme, host, port and path prefix)."""
+        mine, other = _origin(self.site), _origin(url)
+        if mine is None or other is None or mine[:3] != other[:3]:
+            return False
+        prefix = mine[3].rstrip("/")
+        return other[3] == prefix or other[3].startswith(prefix + "/")
 
     def fetch_text(self, url: str) -> str:
         """GET a page of this site (e.g. the calendar export) and return its body as text."""
@@ -147,7 +177,10 @@ class MoodleClient:
         """Stream a file to `dest` (parents created) and return (dest, sha256 hex digest).
 
         Bytes go to a hidden `.part` file next to `dest` and replace `dest` only when the download completed, so
-        a broken connection never leaves a truncated file and never destroys a previous complete copy."""
+        a broken connection never leaves a truncated file and never destroys a previous complete copy.
+        The token travels in the URL, so a link to any other site is refused here, for every caller."""
+        if not self.is_site_url(fileurl):
+            raise PermissionError("moodle-mcp only downloads files of the logged-in Moodle site")
         dest = Path(dest)
         dest.parent.mkdir(parents=True, exist_ok=True)
         part = dest.with_name(f".{dest.name}.part")
