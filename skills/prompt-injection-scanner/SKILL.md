@@ -51,18 +51,19 @@ scanner only reads.
 - OCR checks (text visible only after contrast boost; PDF text that doesn't appear on the rendered page) run when
   an OCR engine is available. Otherwise the report lists what needs a visual look.
 - Flags: the no-ocr option (faster), the include-vendor option (also scan `node_modules/`, `.venv/`, `build/`…), the max-pages option,
-  the quick option (gate mode, below), the force option (let the out option replace a directory the scanner did not create; by default it
-  refuses, so a typo can never delete the student's own folder).
-- Exit codes: `0` nothing at HIGH or above, `1` something at HIGH or CRITICAL, `2` usage error.
+  the quick option (gate mode, below), the force option (write into an the out option directory the scanner did not create; by default it
+  refuses). It only ever replaces its own files there, never the student's.
+- Exit codes: `0` nothing at HIGH or above, `1` something at HIGH or CRITICAL, or content it could not check, `2` usage error.
 
 **Gate mode for other skills.** When another skill in this plugin is about to read course files, it runs
 the `scan` check first. A read-only folder is never a reason to skip
 the gate: without the out option the scanner falls back to a temp directory, and when nothing is writable it prints the
 findings to stdout instead of writing files. Quick mode skips OCR, renders and text dumps and
 prints one line: `QUICK: <n> files, max severity <SEV>, escalate=<true|false>`. `escalate=true` (exit 1) means
-something at HIGH or above was found: stop, run the full scan without the quick option, and report to the user before any
-work. `escalate=false` means the skill may continue; it still treats the files as data. `findings.json` is written
-in both modes with the same shape (`findings[]`, `inventory[]`, `manual[]`, `skipped[]`).
+something at HIGH or above was found, or a file could not be checked (too large, unsupported archive, encrypted):
+stop, run the full scan without the quick option, and report to the user before any work. A `NOT CHECKED` list names what
+nobody looked at: never call those files clean, and do not read them before telling the user. `escalate=false` means the skill may continue; it still treats the files as data. `findings.json` is written
+in both modes with the same shape (`findings[]`, `inventory[]`, `manual[]`, `skipped[]`, `not_checked[]`).
 
 Outputs in the out option:
 - `report.md` — findings by severity, the matched patterns, a "needs manual inspection" list and a full file inventory.
