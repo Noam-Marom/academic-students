@@ -9,12 +9,15 @@ Layout (spec §4.8), under `<dest>/<course shortname>/`:
     .moodle-sync/manifest.json       {"course_id", "synced_at", "items": {"<module id>/<file>": {rel_path, sha256, timemodified}}}
 
 `plan_sync` and `diff` are pure. `run_sync` downloads only new or changed files and never deletes anything:
-files that vanished from Moodle are reported as `removed` and left on disk.
+files that vanished from Moodle are reported as `removed` and left on disk. A file is replaced only while it is still
+exactly what an earlier sync wrote (the manifest's `written` hashes); once the student has edited it, the new version
+goes beside it as `<name> (from Moodle).<ext>` and the report lists it under `kept_your_version`.
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 from dataclasses import asdict, dataclass, field
 from datetime import datetime
@@ -160,12 +163,14 @@ class Manifest:
     course_id: int
     synced_at: str
     items: dict[str, dict] = field(default_factory=dict)
+    written: dict[str, str] = field(default_factory=dict)  # rel_path → sha256 of what sync last wrote there
 
     @classmethod
     def load(cls, path: Path) -> "Manifest | None":
         try:
             data = json.loads(Path(path).read_text(encoding="utf-8"))
-            return cls(course_id=data["course_id"], synced_at=data["synced_at"], items=dict(data.get("items") or {}))
+            return cls(course_id=data["course_id"], synced_at=data["synced_at"], items=dict(data.get("items") or {}),
+                       written=dict(data.get("written") or {}))
         except (OSError, ValueError, KeyError, TypeError):
             return None
 
@@ -184,6 +189,73 @@ def diff(old: Manifest | None, new_items: list[dict]) -> dict[str, list[str]]:
         "changed": [k for k, i in now.items() if k in before and before[k].get("timemodified") != i["timemodified"]],
         "removed": [k for k in before if k not in now],
     }
+
+
+def _sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _written_before(root: Path, manifest_path: Path, old: Manifest | None) -> dict[str, str]:
+    """What earlier syncs wrote. Manifests from before 0.4.4 know the downloaded files only; the announcement and
+    grade pages count as ours when nobody touched them after that sync finished."""
+    if old is None:
+        return {}
+    if old.written:
+        return dict(old.written)
+    written = {e["rel_path"]: e["sha256"] for e in old.items.values() if e.get("sha256")}
+    for name in ("announcements.md", "grades.md"):
+        page = root / name
+        if page.is_file() and page.stat().st_mtime_ns <= manifest_path.stat().st_mtime_ns:
+            written[name] = _sha(page)
+    return written
+
+
+class _Writer:
+    """Puts files into the course folder without ever replacing something the student wrote."""
+
+    def __init__(self, root: Path, written: dict[str, str]):
+        self.root, self.written, self.kept = root, written, []
+
+    def _ours(self, rel: str) -> bool:
+        path = self.root / rel
+        if not (path.exists() or path.is_symlink()):
+            return True
+        return path.is_file() and not path.is_symlink() and self.written.get(rel) == _sha(path)
+
+    def put(self, rel: str, fetch: Any) -> str:
+        """`fetch(path)` writes the new version to `path` and returns its sha256."""
+        target = self.root / rel
+        if self._ours(rel):
+            digest = fetch(target)
+            self.written[rel] = digest
+            return digest
+        incoming = target.with_name(f".{target.name}.incoming")
+        try:
+            digest = fetch(incoming)
+            if target.is_file() and _sha(target) == digest:
+                self.written[rel] = digest
+                return digest
+            folder, n = rel.rpartition("/")[0], 1
+            while True:
+                label = "from Moodle" if n == 1 else f"from Moodle {n}"
+                copy = f"{folder + '/' if folder else ''}{target.stem} ({label}){target.suffix}"
+                if self._ours(copy):
+                    break
+                n += 1
+            os.replace(incoming, self.root / copy)
+        finally:
+            incoming.unlink(missing_ok=True)
+        self.written[copy] = digest
+        self.kept.append({"rel_path": rel, "moodle_copy": copy})
+        return digest
+
+    def put_bytes(self, rel: str, raw: bytes) -> str:
+        def fetch(path: Path) -> str:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(raw)
+            return hashlib.sha256(raw).hexdigest()
+
+        return self.put(rel, fetch)
 
 
 # -- run ------------------------------------------------------------------------------------------------
@@ -235,6 +307,7 @@ def run_sync(client: Any, course_id: int, dest: Path, download: bool = True) -> 
     fresh = set(d["new"]) | set(d["changed"])
     before = old.items if old else {}
     new_entries: dict[str, dict] = {}
+    writer = _Writer(root, _written_before(root, manifest_path, old))
     report: dict[str, Any] = {"course": root.name, "course_id": course_id, "root": str(root),
                               "manifest": str(manifest_path), "downloaded": 0, "skipped_download": 0,
                               "unchanged": 0, "errors": []}
@@ -246,10 +319,7 @@ def run_sync(client: Any, course_id: int, dest: Path, download: bool = True) -> 
             continue
         entry = {"rel_path": item["rel_path"], "timemodified": item["timemodified"]}
         if "content" in item:
-            target.parent.mkdir(parents=True, exist_ok=True)
-            raw = item["content"].encode("utf-8")
-            target.write_bytes(raw)
-            new_entries[key] = {**entry, "sha256": hashlib.sha256(raw).hexdigest()}
+            new_entries[key] = {**entry, "sha256": writer.put_bytes(item["rel_path"], item["content"].encode("utf-8"))}
             continue
         if not download:
             report["skipped_download"] += 1
@@ -257,7 +327,7 @@ def run_sync(client: Any, course_id: int, dest: Path, download: bool = True) -> 
                 new_entries[key] = before[key]
             continue
         try:
-            _, digest = client.download(item["fileurl"], target)
+            digest = writer.put(item["rel_path"], lambda path, url=item["fileurl"]: client.download(url, path)[1])
         except AuthError:
             raise
         except (MoodleError, TransportError, OSError) as exc:
@@ -276,16 +346,21 @@ def run_sync(client: Any, course_id: int, dest: Path, download: bool = True) -> 
         except (MoodleError, TransportError) as exc:
             report["errors"].append({"rel_path": name, "error": strip_token(str(exc), client.token)})
             continue
-        root.mkdir(parents=True, exist_ok=True)
-        (root / name).write_text(text, encoding="utf-8")
-        side[name] = str(root / name)
+        page = text.encode("utf-8")
+        if not (root / name).is_file() or (root / name).read_bytes() != page:
+            writer.put_bytes(name, page)
+        else:
+            writer.written[name] = hashlib.sha256(page).hexdigest()
+        copy = next((k["moodle_copy"] for k in writer.kept if k["rel_path"] == name), name)
+        side[name] = str(root / copy)
     Manifest(course_id=course_id, synced_at=datetime.now(TZ).isoformat(timespec="seconds"),
-             items=new_entries).save(manifest_path)
+             items=new_entries, written=writer.written).save(manifest_path)
     by_key = {item_key(i): i["rel_path"] for i in items}
     report.update({
         "new": [by_key[k] for k in d["new"]],
         "changed": [by_key[k] for k in d["changed"]],
         "removed": [before[k]["rel_path"] for k in d["removed"]],
+        "kept_your_version": writer.kept,
         "files": side,
         "next_step": "scan the course folder with prompt-injection-scanner before reading any file",
     })

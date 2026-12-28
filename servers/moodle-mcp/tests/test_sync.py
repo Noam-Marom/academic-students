@@ -120,7 +120,7 @@ def test_manifest_roundtrip_and_missing(tmp_path):
                       items={"1004/slides.pdf": {"rel_path": "materials/01-x/slides.pdf", "sha256": "ab", "timemodified": 1}})
     m.save(path)
     data = json.loads(path.read_text(encoding="utf-8"))
-    assert set(data) == {"course_id", "synced_at", "items"}
+    assert set(data) == {"course_id", "synced_at", "items", "written"}
     assert sync.Manifest.load(path) == m
 
 

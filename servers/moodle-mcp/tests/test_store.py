@@ -18,7 +18,7 @@ POSIX_ONLY = pytest.mark.skipif(sys.platform == "win32", reason="POSIX file mode
 
 
 def creds(site: str = SITE) -> "st.Credentials":
-    return st.Credentials(site=site, token=TOKEN, privatetoken=PRIVATE_TOKEN, userid=42,
+    return st.Credentials(site=site, token=TOKEN, userid=42,
                           username="student01", created="2026-11-02T20:00:00+02:00")
 
 
@@ -84,7 +84,7 @@ def test_keyring_save_uses_service_and_host_and_json_secret(monkeypatch, tmp_pat
     [(service, username)] = fake.vault.keys()
     assert service == "moodle-mcp" and username == "moodle.example.ac.il"
     secret = json.loads(fake.vault[(service, username)])
-    assert secret["token"] == TOKEN and secret["privatetoken"] == PRIVATE_TOKEN
+    assert secret["token"] == TOKEN and "privatetoken" not in secret
     assert secret["userid"] == 42 and secret["username"] == "student01" and secret["created"]
     # nothing secret on disk when the keychain works
     for f in files_under(tmp_path):

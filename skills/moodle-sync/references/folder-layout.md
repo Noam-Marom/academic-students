@@ -33,6 +33,8 @@ A module or file goes to `exams/past/` when its name contains, as a word, `exam`
 - A file is downloaded again only when Moodle's `timemodified` changes or the local copy is missing.
 - A file that failed to download, or was skipped, is not recorded, so the next sync retries it.
 - Files that disappear from Moodle are reported as `removed` and stay on disk. The sync never deletes.
+- A file the student edited is never replaced. The new Moodle version is saved beside it as
+  `<name> (from Moodle).<ext>` and listed in `kept_your_version`.
 
 ## What the report contains
 

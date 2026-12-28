@@ -6,7 +6,7 @@
     moodle-mcp serve                                      run the MCP server over stdio (the default)
 
 The token goes to the OS keychain (fallback: a 0600 file). Nothing this command prints ever contains the
-token, the private token or the password.
+token or the password.
 """
 from __future__ import annotations
 
@@ -64,13 +64,15 @@ def _verify_and_store(site: str, tokens: dict, store: Store, http: httpx.Client)
     except (MoodleError, TransportError) as exc:
         _err(strip_token(f"could not verify the new token: {exc}; nothing was stored", token))
         return 1
-    creds = Credentials(site=site, token=token, privatetoken=tokens.get("privatetoken"),
+    creds = Credentials(site=site, token=token,
                         userid=int(info["userid"]), username=str(info.get("username", "")),
                         created=datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"))
     store.save(creds)
     where = "the OS keychain" if (store.load(site) is not None and not store.path.exists()) else str(store.path)
     _say(f"Logged in to {info.get('sitename', site)} as {creds.username} (user id {creds.userid}).")
-    _say(f"Token stored in {where}. Claude can now use the moodle MCP server; run `moodle-mcp logout {site}` to revoke.")
+    _say(f"Token stored in {where}. Claude can now use the moodle MCP server.")
+    _say(f"`moodle-mcp logout {site}` deletes this copy. To cancel the token itself, reset it in Moodle under "
+         f"Preferences → Security keys.")
     if not info.get("downloadfiles"):
         _err("warning: this site's mobile service does not allow file downloads; sync_course will only index.")
     return 0
@@ -78,7 +80,11 @@ def _verify_and_store(site: str, tokens: dict, store: Store, http: httpx.Client)
 
 def cmd_login(args: argparse.Namespace, store: Store, http: httpx.Client, getpass_fn: Callable[[str], str],
               input_fn: Callable[[str], str], opener: Callable[[str], Any]) -> int:
-    site = auth.normalise_site(args.site)
+    try:
+        site = auth.normalise_site(args.site)
+    except AuthError as exc:
+        _err(f"login failed: {exc}")
+        return 1
     _say(f"Connecting to {site} …")
     try:
         config = auth.get_public_config(site, http)
