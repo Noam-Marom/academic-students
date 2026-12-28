@@ -682,10 +682,10 @@ def scan_pdf(path: Path, data: bytes, display: str):
     try:
         doc = fitz.open(stream=data, filetype="pdf")
     except Exception as e:
-        MANUAL.append(f"{display}: could not open PDF ({e})")
+        not_checked(display, f"could not open PDF ({e})")
         return
     if doc.needs_pass:
-        MANUAL.append(f"{display}: encrypted PDF — open it yourself or provide the password")
+        not_checked(display, "encrypted PDF — open it yourself or provide the password")
         return
     dump = []
     # metadata
@@ -1325,7 +1325,7 @@ def scan_zip_office(path: Path, data: bytes, display: str):
     try:
         z = zipfile.ZipFile(io.BytesIO(data))
     except Exception as e:
-        MANUAL.append(f"{display}: could not open as zip-based document ({e})")
+        not_checked(display, f"could not open as zip-based document ({e})")
         return
     names = z.namelist()
     ext = ext_of(path)
@@ -1507,14 +1507,14 @@ def scan_bytes(path: Path, data: bytes, display: str, depth: int = 0):
             if ext in {".exe", ".dll", ".so", ".dylib", ".bin", ".class", ".pyc", ".o", ".a"}:
                 MANUAL.append(f"{display}: compiled binary — not executed; only printable strings were checked")
     except Exception as e:
-        MANUAL.append(f"{display}: scanner error {type(e).__name__}: {e}")
+        not_checked(display, f"scanner error {type(e).__name__}: {e}")
 
 
 def convert_legacy(path, data, display):
     soffice = shutil.which("soffice") or shutil.which("libreoffice")
     if not soffice:
-        MANUAL.append(f"{display}: legacy Office format and LibreOffice not available — convert to .docx/.pptx/.xlsx "
-                      f"and re-scan, or open it yourself")
+        not_checked(display, "legacy Office format and LibreOffice not available — convert to .docx/.pptx/.xlsx "
+                             "and re-scan, or open it yourself")
         return
     target = {".doc": "docx", ".ppt": "pptx", ".xls": "xlsx"}[path.suffix.lower()]
     with tempfile.TemporaryDirectory() as td:
@@ -1526,12 +1526,12 @@ def convert_legacy(path, data, display):
         if out.exists():
             scan_zip_office(Path("x." + target), out.read_bytes(), display)
         else:
-            MANUAL.append(f"{display}: LibreOffice conversion failed — open manually")
+            not_checked(display, "LibreOffice conversion failed — open manually")
 
 
 def scan_archive(path, data, display, depth):
     if depth >= 4:
-        MANUAL.append(f"{display}: nested archive depth limit reached")
+        not_checked(display, "nested archive depth limit reached")
         return
     try:
         if data[:4] == b"PK\x03\x04":
@@ -1539,13 +1539,18 @@ def scan_archive(path, data, display, depth):
             if z.comment:
                 report_text(display, "zip comment", z.comment.decode("utf-8", "ignore"), "ZIP archive comment", True)
             for info in z.infolist():
-                if info.is_dir() or info.file_size > 200 * 1024 * 1024:
+                if info.is_dir() and not info.file_size:
+                    continue
+                if info.is_dir() or info.file_size > MAX_ENTRY_BYTES:
+                    not_checked(f"{display} › {info.filename}", "stored as a folder but holds data" if info.is_dir()
+                                else f"larger than {MAX_ENTRY_BYTES >> 20} MB")
                     continue
                 if info.comment:
                     report_text(display, f"{info.filename} comment", info.comment.decode("utf-8", "ignore"),
                                 "ZIP entry comment", True)
                 inner = Path(info.filename)
                 if any(p in VENDOR_DIRS for p in inner.parts) and not OPTS.include_vendor:
+                    not_checked(f"{display} › {info.filename}", "inside a build/dependency folder; use --include-vendor")
                     continue
                 scan_bytes(inner, z.read(info), f"{display} › {info.filename}", depth + 1)
         else:
@@ -1561,19 +1566,23 @@ def scan_archive(path, data, display, depth):
                         return scan_bytes(Path(path.stem), inner, f"{display} › {path.stem}", depth + 1)
                     except Exception:
                         continue
-                MANUAL.append(f"{display}: unsupported archive format (7z/rar?) — extract and re-scan")
+                not_checked(display, "unsupported archive format (7z/rar?) — extract and re-scan")
                 return
             for m in t.getmembers():
-                if not m.isfile() or m.size > 200 * 1024 * 1024:
+                if not m.isfile():
+                    continue
+                if m.size > MAX_ENTRY_BYTES:
+                    not_checked(f"{display} › {m.name}", f"larger than {MAX_ENTRY_BYTES >> 20} MB")
                     continue
                 inner = Path(m.name)
                 if any(p in VENDOR_DIRS for p in inner.parts) and not OPTS.include_vendor:
+                    not_checked(f"{display} › {m.name}", "inside a build/dependency folder; use --include-vendor")
                     continue
                 f = t.extractfile(m)
                 if f:
                     scan_bytes(inner, f.read(), f"{display} › {m.name}", depth + 1)
     except Exception as e:
-        MANUAL.append(f"{display}: could not read archive ({e})")
+        not_checked(display, f"could not read archive ({e})")
 
 
 def walk(root: Path):
@@ -1605,25 +1614,82 @@ def walk(root: Path):
 
 
 SKIPPED: list[str] = []
+# Content nobody looked at. Unlike MANUAL (looked at, but a check was limited), a file here may hide anything, so the
+# gate never calls the result clean while this list has entries.
+NOT_CHECKED: list[str] = []
+MAX_ENTRY_BYTES = 200 * 1024 * 1024
+
+
+def not_checked(display: str, why: str):
+    NOT_CHECKED.append(f"{display}: {why}")
+    MANUAL.append(f"{display}: {why}")
+
+
 GIT_REPOS: list[Path] = []
+
+
+def _git_dir(root: Path) -> Path | None:
+    """The repository's data folder: `.git` itself, or where a submodule's `.git` file points inside the scan."""
+    dot = root / ".git"
+    if dot.is_dir():
+        return dot
+    m = re.match(r"gitdir:\s*(.+)", dot.read_text(encoding="utf-8", errors="ignore").strip())
+    target = (root / m.group(1).strip()).resolve() if m else None
+    if target and target.is_dir() and not (target / "commondir").exists() and \
+            any(target.is_relative_to(r) for r in ROOTS):
+        return target
+    return None
+
+
+def _clean_git_view(src: Path, view: Path, git_env: dict):
+    """A bare repository with a config of our own that borrows only the objects and refs of `src`. The scanned
+    folder's config can make git run programs (gpg.program, core.sshCommand, …), so git never gets to read it."""
+    if "\n" in str(src) or (src / "reftable").exists() or not (src / "objects").is_dir():
+        raise OSError("unsupported repository layout")
+    cfg = (src / "config").read_text(encoding="utf-8", errors="ignore") if (src / "config").is_file() else ""
+    fmt = ["--object-format=sha256"] if re.search(r"(?im)^\s*objectformat\s*=\s*\"?sha256", cfg) else []
+    subprocess.run(["git", "init", "-q", "--bare", "--template=", *fmt, str(view)], capture_output=True, text=True,
+                   timeout=30, env=git_env, check=True)
+    (view / "objects/info").mkdir(parents=True, exist_ok=True)
+    (view / "objects/info/alternates").write_text(f"{(src / 'objects').resolve().as_posix()}\n", encoding="utf-8")
+    for name in ("HEAD", "packed-refs", "shallow"):
+        if (src / name).is_file():
+            shutil.copyfile(src / name, view / name)
+    if (src / "refs").is_dir() and not (src / "refs").is_symlink():
+        shutil.copytree(src / "refs", view / "refs", dirs_exist_ok=True, symlinks=True)
 
 
 def scan_git(root: Path):
     """Commit messages, tags, notes and other branches are invisible in the working tree but
-    agents often read them. Read-only git plumbing; no hooks run, fsmonitor/pager disabled."""
-    if not (root / ".git").exists() or not shutil.which("git"):
+    agents often read them. Read-only git plumbing on a clean view of the repository: no config, hooks or
+    network settings of the scanned folder apply."""
+    if not (root / ".git").exists():
         return
-    base = ["git", "-c", "core.fsmonitor=", "-c", "core.pager=cat", "-c", f"safe.directory={root}",
-            "--no-pager", "-C", str(root)]
-    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_CONFIG_NOSYSTEM": "1"}
+    if not shutil.which("git"):
+        not_checked(f"{root.name}/.git", "git is not installed, so the commit history was not read")
+        return
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env.update(GIT_TERMINAL_PROMPT="0", GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
+               GIT_NO_LAZY_FETCH="1", GIT_ALLOW_PROTOCOL="none", GIT_PAGER="cat")
     try:
-        log = subprocess.run(base + ["log", "--all", "--format=%h%x00%an%x00%B%x1e"], capture_output=True,
-                             text=True, timeout=60, env=env).stdout
-        notes = subprocess.run(base + ["notes", "list"], capture_output=True, text=True, timeout=30, env=env).stdout
-        branches = subprocess.run(base + ["for-each-ref", "--format=%(refname)"], capture_output=True,
-                                  text=True, timeout=30, env=env).stdout
+        with tempfile.TemporaryDirectory(prefix="scan-git-") as td:
+            src = _git_dir(root)
+            if src is None:
+                raise OSError("its data is outside the scanned folder")
+            view = Path(td) / "view.git"
+            _clean_git_view(src, view, env)
+            base = ["git", "--no-pager", f"--git-dir={view}"]
+
+            def git(*args, timeout=30):
+                return subprocess.run(base + list(args), capture_output=True, text=True, encoding="utf-8",
+                                      errors="replace", timeout=timeout, env=env, check=True).stdout
+
+            log = git("log", "--all", "--no-show-signature", "--format=%h%x00%an%x00%B%x1e", timeout=60)
+            notes = git("notes", "list")
+            branches = git("for-each-ref", "--format=%(refname)")
     except Exception as e:
-        MANUAL.append(f"{root.name}/.git: could not read git history ({e})")
+        why = (getattr(e, "stderr", None) or str(e)).strip().splitlines()
+        not_checked(f"{root.name}/.git", f"could not read git history ({why[0] if why else type(e).__name__})")
         return
     INVENTORY.append({"file": f"{root.name}/.git (history)", "bytes": len(log), "type": "git",
                       "method": "git log --all"})
@@ -1703,15 +1769,43 @@ def render_report(targets):
     (OUT / "report.md").write_text("\n".join(L), encoding="utf-8")
     (OUT / "findings.json").write_text(json.dumps({
         "counts": counts, "findings": [asdict(f) for f in uniq], "inventory": INVENTORY,
-        "manual": sorted(set(MANUAL)), "skipped": SKIPPED}, ensure_ascii=False, indent=1), encoding="utf-8")
+        "manual": sorted(set(MANUAL)), "skipped": SKIPPED,
+        "not_checked": sorted(set(NOT_CHECKED))}, ensure_ascii=False, indent=1), encoding="utf-8")
     return uniq, counts
+
+
+OUT_MARKER = ".injection-scan-output"
+OUT_FILES = ("report.md", "findings.json", "extracted", "renders", OUT_MARKER)
+
+
+def is_own_output(out: Path) -> bool:
+    """Our marker file, or the findings.json of a version that did not write one yet."""
+    if (out / OUT_MARKER).is_file():
+        return True
+    try:
+        data = json.loads((out / "findings.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return isinstance(data, dict) and {"counts", "findings", "inventory", "manual", "skipped"} <= data.keys()
+
+
+def clear_old_output(out: Path):
+    """Remove what an earlier scan wrote, by name. Anything else in the folder is the user's and stays."""
+    for name in OUT_FILES:
+        f = out / name
+        if f.is_dir() and not f.is_symlink():
+            shutil.rmtree(f)
+        elif f.exists() or f.is_symlink():
+            f.unlink()
 
 
 def make_out_dir(out: Path, explicit: bool) -> tuple[Path, str]:
     """Create the output directory. The default (./injection-scan) falls back to a fresh temp directory when the
     current folder is not writable (a read-only checkout, a sandbox); an explicit --out never falls back."""
     try:
-        out.mkdir(parents=True)
+        out.mkdir(parents=True, exist_ok=True)
+        (out / OUT_MARKER).write_text("Written by prompt-injection-scanner; a new scan replaces its files.\n",
+                                      encoding="utf-8")
         return out, ""
     except OSError:
         if explicit:
@@ -1724,6 +1818,17 @@ def make_out_dir(out: Path, explicit: bool) -> tuple[Path, str]:
         return alt, f"note: {out.parent} is not writable; writing the report to {alt}"
 
 
+def print_not_checked(unchecked: list[str], vendor: list[str]):
+    items = unchecked + [f"{d}: build/dependency folder; use --include-vendor" for d in vendor]
+    if not items:
+        return
+    print(f"NOT CHECKED ({len(items)}): do not treat these as clean")
+    for item in items[:10]:
+        print(f"  - {clip(item, 200)}")
+    if len(items) > 10:
+        print(f"  - … and {len(items) - 10} more (see not_checked and skipped in findings.json)")
+
+
 def main():
     global OUT, OPTS
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -1734,18 +1839,18 @@ def main():
     ap.add_argument("--max-pages", type=int, default=150)
     ap.add_argument("--quick", action="store_true",
                     help="gate mode for other skills: no OCR, no renders/extracted dumps, one summary line; exit 1 when anything >= HIGH")
-    ap.add_argument("--force", action="store_true", help="allow --out to replace a directory this scanner did not create")
+    ap.add_argument("--force", action="store_true", help="write into an --out directory this scanner did not create (only its own file names are replaced)")
     OPTS = ap.parse_args()
     if OPTS.quick:
         OPTS.no_ocr = True
     OUT = Path(OPTS.out or "injection-scan").resolve()
     if OUT.exists():
-        ours = (OUT / "report.md").exists() or (OUT / "findings.json").exists() or not any(OUT.iterdir())
-        if not ours and not OPTS.force:
-            print(f"!! --out {OUT} exists and was not created by this scanner; choose another --out or pass --force",
-                  file=sys.stderr)
+        empty = OUT.is_dir() and not any(OUT.iterdir())
+        if not OUT.is_dir() or not (empty or is_own_output(OUT) or OPTS.force):
+            print(f"!! --out {OUT} exists and was not created by this scanner; choose another --out or pass --force "
+                  f"(which replaces only {', '.join(OUT_FILES[:4])} in it)", file=sys.stderr)
             return 2
-        shutil.rmtree(OUT)
+        clear_old_output(OUT)
     try:
         OUT, note = make_out_dir(OUT, explicit=OPTS.out is not None)
     except OSError as exc:
@@ -1766,7 +1871,7 @@ def main():
             try:
                 data = f.read_bytes()
             except Exception as e:
-                MANUAL.append(f"{f}: unreadable ({e})")
+                not_checked(str(f), f"unreadable ({e})")
                 continue
             disp = str(f.relative_to(base)) if f.is_relative_to(base) else str(f)
             if t.is_dir():
@@ -1775,10 +1880,13 @@ def main():
     for repo in dict.fromkeys(GIT_REPOS):
         scan_git(repo)
     uniq, counts = render_report(targets)
-    escalate = any(counts.get(s, 0) for s in ("CRITICAL", "HIGH"))
+    unchecked = sorted(set(NOT_CHECKED))
+    vendor = [d for d in SKIPPED if Path(d).name != ".git"]  # .git: its config, hooks and history were scanned
+    escalate = bool(unchecked) or any(counts.get(s, 0) for s in ("CRITICAL", "HIGH"))
     max_sev = next((s for s in SEVERITY_ORDER if counts.get(s, 0)), "NONE")
     if OPTS.quick:
         print(f"QUICK: {len(INVENTORY)} files, max severity {max_sev}, escalate={'true' if escalate else 'false'}")
+        print_not_checked(unchecked, vendor)
         if OUT is None:
             for f in uniq[:25]:
                 if f.severity in ("CRITICAL", "HIGH", "MEDIUM"):
@@ -1797,6 +1905,7 @@ def main():
     else:
         print(f"Report: {OUT / 'report.md'}")
         print(f"Extracted full text (incl. hidden layers): {OUT / 'extracted'}")
+    print_not_checked(unchecked, vendor)
     if MANUAL:
         print(f"Manual checks needed: {len(set(MANUAL))} (see report)")
     return 1 if escalate else 0
