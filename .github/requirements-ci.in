@@ -1,0 +1,10 @@
+pytest
+pyyaml
+pymupdf
+python-docx
+jsonschema
+pint
+mcp
+httpx
+keyring
+respx
